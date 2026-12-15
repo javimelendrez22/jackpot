@@ -1,10 +1,10 @@
-// Converted from the Design canvas file Main.dc.html. Edit freely: this is now the source.
+// The small version of a running break, shown after the full-screen view (BreakScreen) is minimized.
 import type { V } from '../../app/viewTypes';
 
 export function BreakBanner({ v }: { v: V }) {
   return (
     <>
-      {v.brkOn ? (
+      {v.brkOn && !v.brkFull ? (
         <>
           <div
             style={{
@@ -27,21 +27,39 @@ export function BreakBanner({ v }: { v: V }) {
             <span style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: '800', fontSize: '30px', letterSpacing: '-0.5px' }}>
               {v.brkClock}
             </span>
-            <button
-              onClick={v.endBreak}
-              style={{
-                minHeight: '44px',
-                padding: '0 16px',
-                borderRadius: '10px',
-                border: `1px solid ${v.T.line2}`,
-                background: 'transparent',
-                color: v.T.text,
-                fontWeight: '700',
-                fontSize: '13px',
-              }}
-            >
-              End break
-            </button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+              <button
+                id="brkShow"
+                onClick={v.brkShow}
+                style={{
+                  minHeight: '44px',
+                  padding: '0 16px',
+                  borderRadius: '10px',
+                  border: `1px solid ${v.T.line2}`,
+                  background: 'transparent',
+                  color: v.T.text,
+                  fontWeight: '700',
+                  fontSize: '13px',
+                }}
+              >
+                Full screen
+              </button>
+              <button
+                onClick={v.endBreak}
+                style={{
+                  minHeight: '44px',
+                  padding: '0 16px',
+                  borderRadius: '10px',
+                  border: `1px solid ${v.T.line2}`,
+                  background: 'transparent',
+                  color: v.T.text,
+                  fontWeight: '700',
+                  fontSize: '13px',
+                }}
+              >
+                End break
+              </button>
+            </div>
           </div>
         </>
       ) : null}
