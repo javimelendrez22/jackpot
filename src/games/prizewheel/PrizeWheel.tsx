@@ -173,7 +173,10 @@ export function PrizeWheel({ v }: { v: V }) {
               </div>
               <div style={{ fontSize: '12px', color: v.T.text }}>{v.resDetail}</div>
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+            <div
+              className="m-dock"
+              style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '10px' }}
+            >
               <button
                 onClick={v.collect}
                 className="readyg"

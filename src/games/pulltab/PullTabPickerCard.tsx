@@ -5,6 +5,7 @@ import type { V } from '../../app/viewTypes';
 export function PullTabPickerCard({ v }: { v: V }) {
   return (
     <div
+      className="m-pick"
       style={{
         flex: '1 1 172px',
         maxWidth: '250px',
@@ -18,7 +19,7 @@ export function PullTabPickerCard({ v }: { v: V }) {
         border: `2px solid ${v.T.line}`,
       }}
     >
-      <div style={{ height: '160px', display: 'flex', alignItems: 'center' }}>
+      <div className="m-pick-art" style={{ height: '160px', display: 'flex', alignItems: 'center' }}>
         <div aria-hidden="true" style={{ width: '96px', transform: 'rotate(4deg)', filter: `drop-shadow(0 0 14px ${v.T.neonGlow})` }}>
           <div
             className="pttix mini"
@@ -100,7 +101,7 @@ export function PullTabPickerCard({ v }: { v: V }) {
           whiteSpace: 'nowrap',
         }}
       >
-        Play pull-tabs
+        Play <span className="m-pick-name">pull-tabs</span>
       </button>
     </div>
   );

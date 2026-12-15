@@ -3,6 +3,7 @@ import { render, screen, act } from '@testing-library/react';
 import { App } from '../src/app/App';
 import { makeTier } from '../src/core/odds';
 import { GAMES } from '../src/games/registry';
+import { THEMES } from '../src/core/theme';
 import { KEY } from '../src/core/constants';
 
 const memory = (init: Record<string, string> = {}) => {
@@ -34,6 +35,16 @@ describe('the app', () => {
   it('loads a saved game', () => {
     mount({ ...base, coins: 777 });
     expect(screen.getAllByText('$777').length).toBeGreaterThan(0);
+  });
+
+  it('paints the browser bar and page edge in the current look', () => {
+    document.head.innerHTML = '<meta name="theme-color" content="#000000" />';
+    const bar = () => document.querySelector('meta[name="theme-color"]')!.getAttribute('content');
+    const { app } = mount({ ...base, theme: 'xmas' });
+    expect(bar()).toBe(THEMES.xmas.bg);
+    act(() => app.toggleTheme());
+    expect(bar()).toBe(THEMES.casino.bg);
+    expect(document.body.style.backgroundColor).not.toBe('');
   });
 
   it('finishing a task opens the machine picker with every game', () => {

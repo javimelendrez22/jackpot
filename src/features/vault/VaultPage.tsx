@@ -6,8 +6,9 @@ import { FreshStartPanel } from './FreshStartPanel';
 
 export function VaultPage({ v }: { v: V }) {
   return (
-    <div style={{ display: v.vaultDisp, flexDirection: 'column', gap: '20px' }}>
+    <div className="m-cols" style={{ display: v.vaultDisp, flexDirection: 'column', gap: '20px' }}>
       <section
+        className="m-hero m-vault"
         aria-labelledby="vaultTitle"
         style={{
           position: 'relative',
@@ -128,7 +129,11 @@ export function VaultPage({ v }: { v: V }) {
           </div>
         </div>
       </section>
-      <section aria-label="Holdings" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '14px' }}>
+      <section
+        className="m-holdings"
+        aria-label="Holdings"
+        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '14px' }}
+      >
         <div
           style={{
             background: v.T.panel,
@@ -380,7 +385,7 @@ export function VaultPage({ v }: { v: V }) {
             <h2 id="stmtTitle" style={{ margin: '0', fontFamily: 'Bungee, sans-serif', fontSize: '18px' }}>
               Statement
             </h2>
-            <div role="group" aria-label="Filter transactions" style={{ display: 'flex', gap: '6px' }}>
+            <div className="m-filters" role="group" aria-label="Filter transactions" style={{ display: 'flex', gap: '6px' }}>
               {(v.ledFilters || []).map((lf: any, $index: number) => (
                 <Fragment key={$index}>
                   <button

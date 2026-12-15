@@ -15,6 +15,9 @@ export function MachineOverlay({ v }: { v: V }) {
       {v.showMachine ? (
         <>
           <div
+            // A new key per step, so a scrolled picker never leaves the machine scrolled too.
+            key={v.rollChoose ? 'pick' : 'play'}
+            className="m-dialog m-machine"
             role="dialog"
             aria-modal="true"
             aria-label="Prize game"

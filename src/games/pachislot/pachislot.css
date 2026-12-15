@@ -6,3 +6,11 @@
 .jpgold{background:linear-gradient(180deg,#FFFBE0 0%,#FFD452 46%,#F29A00 54%,#FFE680 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #5A1400;filter:drop-shadow(0 2px 0 #5A1400) drop-shadow(0 0 10px rgba(255,45,85,.55))}
 .jpvert{writing-mode:vertical-rl;text-orientation:upright}
 @keyframes kanjiglow{0%,100%{text-shadow:0 0 6px rgba(255,212,82,.5)}50%{text-shadow:0 0 14px rgba(255,212,82,1),0 0 26px rgba(255,45,85,.7)}}.kglow{animation:kanjiglow 1.6s ease-in-out infinite}
+@media (max-width:640px){
+  .psbody{padding:10px 10px 12px!important;gap:9px!important}
+  .pslcd{height:112px!important}
+  .pscontrols{background:rgba(6,8,22,.97)!important;padding:8px 12px!important}
+  .pscontrols.m-dock::before{content:none}
+  .psdock{flex-direction:row!important;justify-content:center;gap:8px!important}
+  .psdock button{padding:0 18px!important}
+}

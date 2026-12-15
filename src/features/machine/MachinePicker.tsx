@@ -15,7 +15,7 @@ export function MachinePicker({ v }: { v: V }) {
       {v.rollChoose ? (
         <>
           <div
-            className="pop"
+            className="pop m-picker"
             style={{
               width: '1010px',
               maxWidth: 'calc(100vw - 24px)',
@@ -58,6 +58,7 @@ export function MachinePicker({ v }: { v: V }) {
               Choose your game
             </h2>
             <div
+              className="m-picks"
               style={{ alignSelf: 'center', maxWidth: '940px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px' }}
             >
               <ClassicPickerCard v={v} />

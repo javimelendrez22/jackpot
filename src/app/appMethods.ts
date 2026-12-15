@@ -1,5 +1,6 @@
 // App-wide helpers: timers, bounty of the day, theme, page switching, toasts, achievements and VIP.
 import { ACH, GEMS, VIP } from '../core/constants';
+import { THEMES } from '../core/theme';
 import { bank, dayKey, nid, pick, vipIndex } from '../core/util';
 
 export const appMethods = {
@@ -21,6 +22,12 @@ export const appMethods = {
       if (t === 'xmas') this.xsfx('toggle');
       else this.beep([523, 784]);
     }
+  },
+  /** Paints the browser's own areas (iPhone status bar, overscroll) in the current look. */
+  paintBrowser() {
+    const bg = (THEMES[this.state.theme] || THEMES.casino).bg;
+    document.body.style.backgroundColor = bg;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
   },
   setView(v) {
     if (this.state.view === v) return;

@@ -208,7 +208,7 @@ function Result({ v }: { v: V }) {
         </div>
         <div style={{ fontSize: '12px', color: v.T.text }}>{v.resDetail}</div>
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+      <div className="m-dock" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
         <button
           onClick={v.collect}
           className="readyg"
@@ -301,7 +301,7 @@ export function Roulette({ v }: { v: V }) {
             <button
               onClick={v.rouletteSpin}
               disabled={!v.rouletteReady}
-              className={v.rouletteReady ? 'readyg' : ''}
+              className={v.rouletteReady ? 'm-dock readyg' : 'm-dock'}
               style={{
                 alignSelf: 'center',
                 minHeight: '56px',

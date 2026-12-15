@@ -8,6 +8,7 @@ export function ResetDialog({ v }: { v: V }) {
       {v.resetOn ? (
         <>
           <div
+            className="m-dialog"
             onClick={v.resetBackdrop}
             onKeyDown={v.resetKey}
             style={{
@@ -60,7 +61,7 @@ export function ResetDialog({ v }: { v: V }) {
                     <p id="rsDesc" style={{ margin: '0', fontSize: '14px', color: v.T.muted }}>
                       Everything below goes back to zero. Your VIP tier drops to the bottom and your statement is cleared.
                     </p>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
+                    <div className="m-facts" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
                       {(v.resetFacts || []).map((rf: any, $index: number) => (
                         <Fragment key={$index}>
                           <div
@@ -88,7 +89,7 @@ export function ResetDialog({ v }: { v: V }) {
                     <p style={{ margin: '0', fontSize: '13px', color: v.T.muted }}>
                       <span style={{ fontWeight: '700', color: v.T.text }}>Kept:</span> your task list, your rewards and Christmas mode.
                     </p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '10px' }}>
+                    <div className="m-btns" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '10px' }}>
                       <button
                         id="rsKeep"
                         onClick={v.resetCancel}
@@ -159,7 +160,7 @@ export function ResetDialog({ v }: { v: V }) {
                         letterSpacing: '2px',
                       }}
                     />
-                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '10px' }}>
+                    <div className="m-btns" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '10px' }}>
                       <button
                         onClick={v.resetBack}
                         style={{

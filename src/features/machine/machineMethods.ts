@@ -320,6 +320,15 @@ export const machineMethods = {
     this.later(() => this.setState({ shake: false }), 600);
     this.later(() => this.setState({ confetti: [], fireworks: [], flash: false }), 3200);
   },
+  /** On a phone, scrolls the result panel clear of the pinned Collect button if it is out of view. */
+  showResult() {
+    if (!window.matchMedia?.('(max-width: 640px)').matches) return;
+    // After the panel's pop-in, which starts small and would measure short.
+    this.later(() => {
+      const el = document.querySelector('.m-machine [aria-live] .pop, .m-machine .pop[aria-live]');
+      el?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    }, 550);
+  },
   collect() {
     this.setState({ roll: null });
     this.sfx('collect');
