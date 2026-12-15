@@ -1,0 +1,57 @@
+/* roulette only. The wheel turns one way while the ball runs the other, slows, drops and hops into its
+   pocket. --roulette-rotor and --roulette-ball are the final angles; keyframe times match logic.ts. */
+.roulette-cab{width:940px;max-width:calc(100vw - 16px);display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px;align-items:center;padding:22px;box-sizing:border-box;border-radius:26px}
+.roulette-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.roulette-wheel{position:relative;width:100%;max-width:400px;aspect-ratio:1;margin:0 auto}
+.roulette-layer{position:absolute;inset:0}
+.roulette-clip{overflow:hidden;border-radius:50%}
+.roulette-rotor,.roulette-orbit,.roulette-drop{will-change:transform}
+.roulette-orbit{transform:rotate(330deg)}
+.roulette-drop{transform:translateY(-45.5%)}
+.roulette-ball{position:absolute;left:50%;top:50%;width:4.2%;height:4.2%;margin:-2.1% 0 0 -2.1%;border-radius:99px;background:radial-gradient(circle at 35% 30%,#FFFFFF 0 35%,#C3CCD6 100%);box-shadow:0 1px 4px rgba(0,0,0,.8)}
+.roulette-set .roulette-rotor{transform:rotate(var(--roulette-rotor))}
+.roulette-set .roulette-orbit{transform:rotate(var(--roulette-ball))}
+.roulette-set .roulette-drop{transform:translateY(-31%)}
+.roulette-go .roulette-rotor{animation:roulette-rotor 6s cubic-bezier(.3,.45,.5,1) both}
+.roulette-go .roulette-orbit{animation:roulette-orbit 6s linear both}
+.roulette-go .roulette-drop{animation:roulette-drop 6s linear both}
+@keyframes roulette-rotor{from{transform:rotate(0)}to{transform:rotate(var(--roulette-rotor))}}
+@keyframes roulette-orbit{
+  0%{transform:rotate(330deg);animation-timing-function:cubic-bezier(.2,.4,.6,.9)}
+  72%{transform:rotate(calc(var(--roulette-ball) + 100deg))}
+  80%{transform:rotate(calc(var(--roulette-ball) + 32deg));animation-timing-function:ease-out}
+  87%,91%{transform:rotate(calc(var(--roulette-ball) + var(--roulette-hop)))}
+  96%,100%{transform:rotate(var(--roulette-ball))}
+}
+@keyframes roulette-drop{
+  0%,60%{transform:translateY(-45.5%);animation-timing-function:ease-in}
+  80%{transform:translateY(-35%);animation-timing-function:ease-out}
+  83.5%{transform:translateY(-38.5%);animation-timing-function:ease-in}
+  87%,91%{transform:translateY(-31.5%);animation-timing-function:ease-out}
+  93.5%{transform:translateY(-35%);animation-timing-function:ease-in}
+  96%,100%{transform:translateY(-31%)}
+}
+.roulette-table{display:grid;grid-template-columns:34px repeat(12,minmax(0,1fr));grid-auto-rows:50px;gap:3px}
+.roulette-cell{position:relative;grid-column:var(--c);grid-row:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:5px;line-height:1;transition:opacity .3s}
+.roulette-zero{grid-column:1;grid-row:1/4}
+.roulette-chip{display:grid;place-items:center;width:30px;height:30px;border-radius:99px;box-sizing:border-box;border:3px dashed rgba(255,255,255,.75);background-clip:border-box;box-shadow:0 2px 4px rgba(0,0,0,.6);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;line-height:1;letter-spacing:-.5px}
+.roulette-cell .roulette-n{font-size:13px}
+@media (max-width:900px){
+  .roulette-cab{width:420px;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px;border-radius:20px}
+  .roulette-side{gap:10px}
+  .roulette-wheel{max-width:256px}
+  .roulette-table{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:34px}
+  .roulette-cell{grid-column:var(--pc);grid-row:var(--pr)}
+  .roulette-cell{flex-direction:row;gap:3px}
+  .roulette-cell .roulette-chip{width:28px;height:28px}
+  .roulette-zero{grid-column:1/-1;grid-row:1}
+}
+.roulette-pay{display:flex;flex-direction:column;align-items:center;gap:4px}
+@media (max-width:900px){
+  .roulette-pay{flex-direction:row;justify-content:center;gap:5px}
+  .roulette-on{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .roulette-go .roulette-rotor,.roulette-go .roulette-orbit,.roulette-go .roulette-drop{animation:none}
+  .roulette-go .roulette-ball{opacity:0}
+}

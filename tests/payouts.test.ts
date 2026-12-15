@@ -9,9 +9,20 @@ import { psLines, GRIDP0 } from '../src/games/pachislot/build';
 import { scEval, SC_WIN, SC0 } from '../src/games/scratch/build';
 import { ptEval, PT_WIN, PT0 } from '../src/games/pulltab/build';
 import { PW_NEAR, PW_STEP, pwTurn } from '../src/games/prizewheel/build';
+import { ROULETTE0 } from '../src/games/roulette/build';
 
 const TIERS = ODDS.map(([k]) => k) as TierKey[];
 const RUNS = 300;
+
+/** The pockets around a European wheel, written out again here so the check doesn't trust the builder. */
+const WHEEL_ORDER = '0 32 15 19 4 21 2 25 17 34 6 27 13 36 11 30 8 23 10 5 24 16 33 1 20 14 31 9 22 18 29 7 28 12 35 3 26'
+  .split(' ')
+  .map(Number);
+/** Is the ball's pocket right beside a 10× or 5× chip? */
+const besideBig = ({ bets, pocket }: { bets: number[]; pocket: number }) => {
+  const i = WHEEL_ORDER.indexOf(pocket);
+  return [i + 36, i + 1].some((j) => bets[WHEEL_ORDER[j % 37]] >= 5);
+};
 
 /** Reads what a board PAYS, independent of the builder: a paying tier, 'NONE', or 'BAD' (shows two wins). */
 const readPay: Record<string, (g: any) => string> = {
@@ -51,6 +62,18 @@ const readPay: Record<string, (g: any) => string> = {
     if (Math.min(under % 1, 1 - (under % 1)) * PW_STEP < 0.9) return 'BAD'; // on a peg: can't tell which side
     return { 10: 'JACKPOT', 5: 'MEGA WIN', 2: 'DOUBLE', 1: 'WIN', 0: 'NONE' }[g.segs[Math.floor(under)] as number] ?? 'BAD';
   },
+  roulette: (g) => {
+    // One chip at most per number, always the same mix of chips, and the 10× always on 0.
+    if (g.bets.length !== 37 || g.bets[0] !== 10) return 'BAD';
+    if (
+      g.bets
+        .filter(Boolean)
+        .sort((a: number, b: number) => b - a)
+        .join() !== '10,5,5,5,2,2,2,2,2,1,1,1,1,1,1,1'
+    )
+      return 'BAD';
+    return { 10: 'JACKPOT', 5: 'MEGA WIN', 2: 'DOUBLE', 1: 'WIN', 0: 'NONE' }[g.bets[g.pocket] as number] ?? 'BAD';
+  },
 };
 /** Degrees from the pointer to the edge of the 10x segment. */
 const pwGap = (g: any) => {
@@ -66,8 +89,9 @@ const looksNear: Record<string, (g: any) => boolean> = {
   scratch: (g) => scEval(g) === 'SO CLOSE',
   pulltab: (g) => ptEval(g) === 'SO CLOSE',
   prizewheel: (g) => pwGap(g) <= PW_NEAR,
+  roulette: besideBig,
 };
-const FALLBACK: Record<string, any> = { classic: GRIDC0, video: GRID0, pachislot: GRIDP0, scratch: SC0, pulltab: PT0 };
+const FALLBACK: Record<string, any> = { classic: GRIDC0, video: GRID0, pachislot: GRIDP0, scratch: SC0, pulltab: PT0, roulette: ROULETTE0 };
 
 describe.each(Object.keys(GAMES))('%s', (id) => {
   it.each(TIERS)('shows exactly %s, never more or less', (tier) => {
@@ -100,4 +124,17 @@ it('ticket games highlight the symbol that pays', () => {
     const out = GAMES.pulltab.build(tier as TierKey, false);
     expect(out.grid[out.cells[0]]).toEqual([sym, sym, sym]);
   }
+});
+
+it('roulette rings the pocket the ball is in, and only a near miss stops beside a big prize', () => {
+  for (const tier of TIERS)
+    for (let i = 0; i < RUNS; i++) {
+      const { grid, cells, near } = GAMES.roulette.build(tier, false);
+      if (!['SO CLOSE', 'NO WIN'].includes(tier)) expect(cells).toEqual([grid.pocket]);
+      expect(besideBig(grid)).toBe(tier === 'SO CLOSE');
+      if (tier === 'SO CLOSE') {
+        expect(near[0]).toBe(grid.pocket);
+        expect(grid.bets[near[1]]).toBeGreaterThanOrEqual(5);
+      }
+    }
 });
