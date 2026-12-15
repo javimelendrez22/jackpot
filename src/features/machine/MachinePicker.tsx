@@ -5,6 +5,7 @@ import { ClassicPickerCard } from '../../games/classic/ClassicPickerCard';
 import { PachislotPickerCard } from '../../games/pachislot/PachislotPickerCard';
 import { PrizeWheelPickerCard } from '../../games/prizewheel/PrizeWheelPickerCard';
 import { PullTabPickerCard } from '../../games/pulltab/PullTabPickerCard';
+import { RoulettePickerCard } from '../../games/roulette/RoulettePickerCard';
 import { ScratchPickerCard } from '../../games/scratch/ScratchPickerCard';
 import { VideoPickerCard } from '../../games/video/VideoPickerCard';
 
@@ -16,7 +17,7 @@ export function MachinePicker({ v }: { v: V }) {
           <div
             className="pop"
             style={{
-              width: '860px',
+              width: '1010px',
               maxWidth: 'calc(100vw - 24px)',
               background: v.T.panel,
               border: `1px solid ${v.T.line}`,
@@ -57,7 +58,7 @@ export function MachinePicker({ v }: { v: V }) {
               Choose your game
             </h2>
             <div
-              style={{ alignSelf: 'center', maxWidth: '790px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px' }}
+              style={{ alignSelf: 'center', maxWidth: '940px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px' }}
             >
               <ClassicPickerCard v={v} />
               <VideoPickerCard v={v} />
@@ -65,6 +66,7 @@ export function MachinePicker({ v }: { v: V }) {
               <ScratchPickerCard v={v} />
               <PullTabPickerCard v={v} />
               <PrizeWheelPickerCard v={v} />
+              <RoulettePickerCard v={v} />
             </div>
             <p style={{ margin: '0', textAlign: 'center', fontSize: '12px', color: v.T.muted }}>Same odds and payouts on every game.</p>
             <div style={{ display: v.fpCancelDisp, justifyContent: 'center' }}>

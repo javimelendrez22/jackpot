@@ -131,6 +131,7 @@ export const MODE_NAME = {
   scratch: 'Scratch card',
   pulltab: 'Pull tab',
   prizewheel: 'Wheel Spin',
+  roulette: 'Roulette',
 };
 export const SAVE = [
   'tasks',

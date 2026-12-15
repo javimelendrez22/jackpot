@@ -20,6 +20,7 @@ import { pachislotMethods } from '../games/pachislot/logic';
 import { scratchMethods, scratchInit } from '../games/scratch/logic';
 import { pulltabMethods } from '../games/pulltab/logic';
 import { prizewheelMethods } from '../games/prizewheel/logic';
+import { rouletteMethods } from '../games/roulette/logic';
 
 export interface AppProps {
   /** Tasks per day that unlock the daily wheel. */
@@ -194,6 +195,7 @@ Object.assign(
   scratchMethods,
   pulltabMethods,
   prizewheelMethods,
+  rouletteMethods,
 );
 
 // Re-exported for tests and tools.

@@ -36,7 +36,7 @@ describe('the app', () => {
     expect(screen.getAllByText('$777').length).toBeGreaterThan(0);
   });
 
-  it('finishing a task opens the machine picker with all six games', () => {
+  it('finishing a task opens the machine picker with every game', () => {
     const { app } = mount(base);
     act(() => app.complete('t1'));
     expect(app.state.roll.phase).toBe('choose');
@@ -60,6 +60,7 @@ describe('the app', () => {
       scratch: 'isScratch',
       pulltab: 'isPull',
       prizewheel: 'isPrizeWheel',
+      roulette: 'isRoulette',
     };
     expect(
       Object.entries(flags)
@@ -130,6 +131,32 @@ describe('the app', () => {
         expect(app.state.chips).toBe(free ? 0 : 1);
         unmount();
       }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('roulette pays what was rolled when it was picked, even after a reload', () => {
+    vi.useFakeTimers();
+    try {
+      const { app, mem, unmount } = mount({ ...base, chips: 1, jackpot: 0, chestPts: 0 });
+      act(() => app.complete('t1'));
+      act(() => app.pickMachine('roulette'));
+      act(() => app.pull()); // the slots' lever does nothing here
+      expect(app.state.roll.phase).toBe('ready');
+      const { grid, tier } = app.state.roll.ticket;
+      act(() => app.rouletteSpin());
+      expect(app.state.roll.phase).toBe('spinning');
+      unmount();
+
+      const again = mount(JSON.parse(mem.m[KEY])).app;
+      expect(again.state.roll.phase).toBe('ready');
+      expect(again.state.roll.ticket.grid).toEqual(grid);
+      act(() => again.rouletteSpin());
+      act(() => vi.advanceTimersByTime(7000));
+      expect(again.state.result.label).toBe(tier.k);
+      expect(again.state.coins).toBe(Math.round((25 * grid.bets[grid.pocket]) / 2));
+      expect(again.state.totalDone).toBe(1);
     } finally {
       vi.useRealTimers();
     }
