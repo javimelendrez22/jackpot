@@ -1,6 +1,7 @@
 // Converted from the Design canvas file Main.dc.html. Edit freely: this is now the source.
 import type { V } from '../../app/viewTypes';
 import { MachinePicker } from './MachinePicker';
+import { BlindBox } from '../../games/blindbox/BlindBox';
 import { ClassicMachine } from '../../games/classic/ClassicMachine';
 import { Pachislot } from '../../games/pachislot/Pachislot';
 import { PrizeWheel } from '../../games/prizewheel/PrizeWheel';
@@ -42,6 +43,7 @@ export function MachineOverlay({ v }: { v: V }) {
               <Roulette v={v} />
               <LootBox v={v} />
               <CardPack v={v} />
+              <BlindBox v={v} />
               <VideoSlot v={v} />
               <Pachislot v={v} />
               <ClassicMachine v={v} />

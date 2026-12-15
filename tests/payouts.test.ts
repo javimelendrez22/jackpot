@@ -12,6 +12,7 @@ import { PW_NEAR, PW_STEP, pwTurn } from '../src/games/prizewheel/build';
 import { ROULETTE0 } from '../src/games/roulette/build';
 import { PK_HIT, PK_N } from '../src/games/packs/build';
 import { SETS } from '../src/games/packs/sets';
+import { BB_SERIES } from '../src/games/blindbox/build';
 import { lbEval, lbGem, LB_LAND, LB_W } from '../src/games/lootbox/build';
 
 const TIERS = ODDS.map(([k]) => k) as TierKey[];
@@ -67,6 +68,13 @@ const readPay: Record<string, (g: any) => string> = {
     const hits = g.filter((c: any) => c.rarity !== 'COMMON' && c.rarity !== 'MISPRINT');
     return hits.length > 1 ? 'BAD' : hits.length ? (pays[hits[0].rarity] ?? 'BAD') : 'NONE';
   },
+  // The rarity the bear is listed under is the prize. A bear without a costume pays nothing.
+  blindbox: (g) => {
+    if (g.bear === BB_SERIES.blank.id) return 'NONE';
+    const listed = Object.entries(BB_SERIES.bears).filter(([, bears]) => bears.some((b) => b.id === g.bear));
+    if (listed.length !== 1 || g.next) return 'BAD';
+    return { secret: 'JACKPOT', super: 'MEGA WIN', rare: 'DOUBLE', common: 'WIN' }[listed[0][0]] ?? 'BAD';
+  },
   // What is under the pointer once the wheel has turned as far as the machine turns it.
   prizewheel: (g) => {
     const under = (((-pwTurn(g.at) % 360) + 360) % 360) / (360 / g.segs.length);
@@ -101,6 +109,7 @@ const looksNear: Record<string, (g: any) => boolean> = {
   pulltab: (g) => ptEval(g) === 'SO CLOSE',
   lootbox: (g) => lbEval(g) === 'SO CLOSE',
   packs: (g) => g.filter((c: any) => c.rarity === 'MISPRINT').length === 1,
+  blindbox: (g) => BB_SERIES.bears.secret.some((b) => b.id === g.next),
   prizewheel: (g) => pwGap(g) <= PW_NEAR,
   roulette: besideBig,
 };
@@ -196,5 +205,19 @@ describe('card pack', () => {
     expect(n('COMMON')).toBeGreaterThanOrEqual(PK_N);
     for (const r of ['UNCOMMON', 'RARE', 'ULTRA', 'LEGENDARY']) expect(n(r)).toBeGreaterThan(0);
     expect(new Set(set.cards.map((c) => c.id)).size).toBe(set.cards.length);
+  });
+});
+
+describe('blind box', () => {
+  it('only a near miss shows another box', () => {
+    for (const tier of TIERS)
+      for (let i = 0; i < RUNS; i++) expect(!!GAMES.blindbox.build(tier, false).grid.next).toBe(tier === 'SO CLOSE');
+  });
+
+  it('every bear has its own id, and every one can turn up', () => {
+    const all = [BB_SERIES.blank, ...Object.values(BB_SERIES.bears).flat()].map((b) => b.id);
+    expect(new Set(all).size).toBe(all.length);
+    const seen = new Set(TIERS.flatMap((k) => Array.from({ length: RUNS }, () => GAMES.blindbox.build(k, false).grid.bear)));
+    expect([...seen].sort()).toEqual([...all].sort());
   });
 });

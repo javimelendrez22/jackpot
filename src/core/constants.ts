@@ -134,6 +134,7 @@ export const MODE_NAME = {
   roulette: 'Roulette',
   lootbox: 'Loot box',
   packs: 'Card pack',
+  blindbox: 'Blind box',
 };
 export const SAVE = [
   'tasks',
