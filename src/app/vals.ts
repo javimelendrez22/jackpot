@@ -25,6 +25,7 @@ import { videoVals } from '../games/video/vals';
 import { pachislotVals } from '../games/pachislot/vals';
 import { scratchVals } from '../games/scratch/vals';
 import { pulltabVals } from '../games/pulltab/vals';
+import { prizewheelVals } from '../games/prizewheel/vals';
 
 /** What each game's vals() receives. */
 export interface ValsCtx {
@@ -507,6 +508,7 @@ export function buildVals(app: any) {
     ...pachislotVals(ctx),
     ...scratchVals(ctx),
     ...pulltabVals(ctx),
+    ...prizewheelVals(ctx),
 
     // ---------- theme, effects, reset, backup
     T,

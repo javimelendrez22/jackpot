@@ -8,6 +8,7 @@ import { lineWins, GRID0 } from '../src/games/video/build';
 import { psLines, GRIDP0 } from '../src/games/pachislot/build';
 import { scEval, SC_WIN, SC0 } from '../src/games/scratch/build';
 import { ptEval, PT_WIN, PT0 } from '../src/games/pulltab/build';
+import { PW_NEAR, PW_STEP, pwTurn } from '../src/games/prizewheel/build';
 
 const TIERS = ODDS.map(([k]) => k) as TierKey[];
 const RUNS = 300;
@@ -44,6 +45,18 @@ const readPay: Record<string, (g: any) => string> = {
     const t = ptEval(g);
     return t === 'SO CLOSE' || t === 'NO WIN' ? 'NONE' : t;
   },
+  // What is under the pointer once the wheel has turned as far as the machine turns it.
+  prizewheel: (g) => {
+    const under = (((-pwTurn(g.at) % 360) + 360) % 360) / (360 / g.segs.length);
+    if (Math.min(under % 1, 1 - (under % 1)) * PW_STEP < 0.9) return 'BAD'; // on a peg: can't tell which side
+    return { 10: 'JACKPOT', 5: 'MEGA WIN', 2: 'DOUBLE', 1: 'WIN', 0: 'NONE' }[g.segs[Math.floor(under)] as number] ?? 'BAD';
+  },
+};
+/** Degrees from the pointer to the edge of the 10x segment. */
+const pwGap = (g: any) => {
+  const from = g.segs.indexOf(10) * PW_STEP;
+  const d = (a: number) => Math.abs(((g.at - a + 540) % 360) - 180);
+  return Math.min(d(from), d(from + PW_STEP));
 };
 /** A near miss must actually look like one: top symbols one short. */
 const looksNear: Record<string, (g: any) => boolean> = {
@@ -52,6 +65,7 @@ const looksNear: Record<string, (g: any) => boolean> = {
   pachislot: (g) => g.every((col) => col.includes('R7')),
   scratch: (g) => scEval(g) === 'SO CLOSE',
   pulltab: (g) => ptEval(g) === 'SO CLOSE',
+  prizewheel: (g) => pwGap(g) <= PW_NEAR,
 };
 const FALLBACK: Record<string, any> = { classic: GRIDC0, video: GRID0, pachislot: GRIDP0, scratch: SC0, pulltab: PT0 };
 
@@ -71,6 +85,10 @@ describe.each(Object.keys(GAMES))('%s', (id) => {
       }
     }
   });
+});
+
+it('a plain loss on the wheel stops well away from the 10×', () => {
+  for (let i = 0; i < RUNS; i++) expect(pwGap(GAMES.prizewheel.build('NO WIN', false).grid)).toBeGreaterThan(PW_STEP);
 });
 
 it('ticket games highlight the symbol that pays', () => {

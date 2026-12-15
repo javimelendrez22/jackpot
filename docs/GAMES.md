@@ -1,6 +1,6 @@
 # The game contract
 
-Every prize game is a folder in `src/games/`. All five follow the same contract. This means an agent can rework one game without touching the others, and the odds and payout rules hold for every game.
+Every prize game is a folder in `src/games/`. All six follow the same contract. This means an agent can rework one game without touching the others, and the odds and payout rules hold for every game.
 
 ## The one rule
 
@@ -19,7 +19,7 @@ Every prize game is a folder in `src/games/`. All five follow the same contract.
    | `NO WIN`   | 0    | 35%    | none               |
 
 3. The game's `build(tier)` lays out a board that shows exactly that tier. It shows no extra wins, and nothing that looks like a bigger prize.
-4. The player plays it out: pulls the lever, stops the reels, scratches, or pulls the tabs.
+4. The player plays it out: pulls the lever, stops the reels, scratches, pulls the tabs, or spins the wheel.
 5. The game calls `finishRoll(R, tier, outcome)` from `features/machine/machineMethods.ts`. That function alone pays out cash, XP, gems and meters, writes the Vault statement and shows the result.
 
 Cash for a roll = `base × multiplier ÷ 2`. `base` is the task's XP (Quick 10, Medium 25, Big 50) × 2 for a hot task × combo × bounty × 2 in Happy Hour. A game's pay table must use this formula. It's available as `base` in the game's `vals()`.
@@ -40,7 +40,7 @@ Shared helpers are in `games/shared/`: reel symbols, symbol drawing and reel col
 Two kinds of game:
 
 - **Reel games** (`kind: 'reels'`: classic, video, pachislot) roll when the player pulls. `pull()` in `machineMethods.ts` spins Classic and Video. Pachislot takes over with `playSlot()` and stops on the player's button presses.
-- **Ticket games** (`kind: 'ticket'`: scratch, pulltab) roll when picked, in `pickMachine()`. The ticket is stored in `roll.ticket`, and the player reveals it.
+- **Ticket games** (`kind: 'ticket'`: scratch, pulltab, prizewheel) roll when picked, in `pickMachine()`. The ticket is stored in `roll.ticket`, and the player reveals it. Wheel Spin (`prizewheel`) is one of these: the stop is in the ticket, and `pwSpin()` only turns the wheel to it. It is separate from the daily wheel in `features/wheel`.
 
 ## Testing a game
 

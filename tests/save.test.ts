@@ -69,6 +69,12 @@ describe('backup and import', () => {
     expect(migrateSave({ tasks: [], roll: { phase: 'done', mode: 'video' } })!.roll).toBeNull();
   });
 
+  it('a wheel left mid-spin keeps the stop it already rolled', () => {
+    const ticket = { tier: { k: 'WIN', m: 1 }, grid: { segs: [1, 0], at: 40 } };
+    const d = migrateSave({ tasks: [], roll: { phase: 'spinning', mode: 'prizewheel', ticket } });
+    expect(d!.roll).toEqual({ phase: 'ready', mode: 'prizewheel', ticket });
+  });
+
   it('saves only the known fields, under the same key as before', () => {
     const mem = memory();
     writeSave({ ...initialState(), toasts: [{ id: 1 }], coins: 5 }, mem);

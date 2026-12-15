@@ -36,18 +36,36 @@ describe('the app', () => {
     expect(screen.getAllByText('$777').length).toBeGreaterThan(0);
   });
 
-  it('finishing a task opens the machine picker with all five games', () => {
+  it('finishing a task opens the machine picker with all six games', () => {
     const { app } = mount(base);
     act(() => app.complete('t1'));
     expect(app.state.roll.phase).toBe('choose');
     for (const g of Object.values(GAMES))
       expect(
         screen.getByRole('button', {
-          name: new RegExp(
-            'Play ' + (g.id === 'pulltab' ? 'pull' : g.id === 'pachislot' ? 'pachislot' : g.id === 'scratch' ? 'scratcher' : g.id),
-          ),
+          name: new RegExp('Play ' + ({ pulltab: 'pull', scratch: 'scratcher', prizewheel: 'wheel' }[g.id as string] ?? g.id)),
         }),
       ).toBeTruthy();
+  });
+
+  it.each(Object.keys(GAMES))('picking %s shows that machine and no other', (id) => {
+    const { app } = mount(base);
+    act(() => app.complete('t1'));
+    act(() => app.pickMachine(id));
+    const v = app.renderVals();
+    const flags = {
+      classic: 'isClassic',
+      video: 'isVideo',
+      pachislot: 'isSlot',
+      scratch: 'isScratch',
+      pulltab: 'isPull',
+      prizewheel: 'isPrizeWheel',
+    };
+    expect(
+      Object.entries(flags)
+        .filter(([, f]) => v[f])
+        .map(([g]) => g),
+    ).toEqual([id]);
   });
 
   it('a losing spin still pays the task XP, never cash', () => {
@@ -86,6 +104,35 @@ describe('the app', () => {
     expect(app.state.coins).toBe(100);
     expect(app.state.xp).toBe(10);
     expect(app.state.result.free).toBe(true);
+  });
+
+  it.each([false, true])('Wheel Spin pays what it stops on (Free Play: %s)', (free) => {
+    vi.useFakeTimers();
+    try {
+      for (const r of [0.01, 0.05, 0.2, 0.4, 0.6, 0.9]) {
+        const { app, unmount } = mount({ ...base, chips: 1, jackpot: 0, chestPts: 0 });
+        act(() => (free ? app.startFree() : app.complete('t1')));
+        const rnd = vi.spyOn(Math, 'random').mockReturnValue(r);
+        act(() => app.pickMachine('prizewheel'));
+        rnd.mockRestore();
+        const { grid, tier } = app.state.roll.ticket;
+        act(() => screen.getByRole('button', { name: 'Spin the wheel' }).click());
+        expect(app.state.roll.phase).toBe('spinning');
+        act(() => void vi.advanceTimersByTime(7000));
+        expect(app.state.roll.phase).toBe('done');
+        // Read the stop from the turn the wheel is drawn with.
+        const turn = parseFloat(app.renderVals().pwTransform.slice(7));
+        const mult = grid.segs[Math.floor((((-turn % 360) + 360) % 360) / (360 / grid.segs.length))];
+        expect(mult).toBe(tier.m);
+        expect(app.state.result.coins).toBe(Math.round((25 * mult) / 2));
+        expect(app.state.coins).toBe(free ? 0 : Math.round((25 * mult) / 2));
+        expect(app.state.xp > 0 || app.state.level > 1).toBe(!free);
+        expect(app.state.chips).toBe(free ? 0 : 1);
+        unmount();
+      }
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('imports a backup from the Vault', () => {
