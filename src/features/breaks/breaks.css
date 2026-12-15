@@ -1,0 +1,74 @@
+/* Full-screen breaks. It sits under the Christmas snow (z 40), toasts and confetti. */
+.brk{position:fixed;inset:0;z-index:39;outline:none;overflow:hidden auto;overscroll-behavior:contain;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 28px);text-align:center}
+body:has(.brk){overflow:hidden}
+.brk-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.brk-scene>*,.brk-scene i{position:absolute;display:block}
+.brk-info{position:relative;flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4vh 0 20vh}
+.brk-title,.brk-sub{margin:0}
+.brk-sub{max-width:34ch;font-size:clamp(15px,2.2vh,20px);font-weight:500;line-height:1.45;text-wrap:balance}
+.brk-clock{display:flex;justify-content:center;line-height:1}
+.brk-digit{display:inline-block;text-align:center}
+.brk-actions{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.brk-actions button{min-width:132px;min-height:48px;padding:0 20px;border:1px solid transparent;font-weight:700;font-size:15px}
+.brk-actions button:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px;box-shadow:0 0 0 3px #000000}
+
+/* real break: the lake. Horizon at 58% from the top, shore from 79%.
+   All the words stay in the dark sky, between the moon and the hills, which are pale at Christmas. */
+.brk-real .brk-info{flex:none;box-sizing:border-box;height:40vh;margin:10vh 0 auto;padding:0}
+.brk-real .brk-sub{order:1;max-width:none;margin-top:4px}
+.brk-real .brk-title{font-size:clamp(15px,2.4vh,22px);font-weight:600;letter-spacing:.02em}
+.brk-real .brk-clock{font-size:min(32vw,29vh,340px);font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:.06em 0 0;order:2}
+.brk-real .brk-digit{width:.63em}
+.brk-real .brk-actions button{border-radius:99px}
+.brk-star{border-radius:50%;animation:brkstar 9s ease-in-out infinite}
+.brk-aurora{left:-20%;width:140%;top:16%;height:34%;filter:blur(26px);transform:rotate(-7deg);border-radius:50%;animation:brksway 24s ease-in-out infinite alternate}
+.brk-aurora.two{top:6%;height:26%;animation-duration:31s;animation-direction:alternate-reverse}
+.brk-moon{width:min(13vh,64px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;transition:left 1s linear,top 1s linear}
+.brk-hills{left:0;width:100%;top:44%;height:15%}
+.brk-cabin{right:27%;bottom:41%;height:9%;overflow:visible}
+.brk-water{left:0;right:0;top:58%;height:26%;overflow:hidden}
+.brk-glint{position:absolute;top:0;bottom:22%;width:min(16vh,84px);translate:-50%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;transition:left 1s linear}
+.brk-glint i{position:static!important;height:3px;border-radius:9px;opacity:.55;animation:brkglint 6s ease-in-out infinite}
+.brk-ripple{height:2px;border-radius:9px;opacity:.3;animation:brkglint 8s ease-in-out infinite}
+.brk-shore{left:0;width:100%;top:78%;height:22.2%}
+.brk-chair{left:50%;translate:-62%;bottom:18.5%;height:min(12vh,110px)}
+.brk-pine{aspect-ratio:1/2}
+.brk-smoke{animation:brksmoke 7s ease-in-out infinite}
+@keyframes brkstar{0%,100%{opacity:.85}50%{opacity:.25}}
+@keyframes brksway{from{transform:rotate(-7deg) translateX(-4%)}to{transform:rotate(-3deg) translateX(5%) scaleY(1.2)}}
+@keyframes brkglint{0%,100%{transform:scaleX(.7)}50%{transform:scaleX(1.15)}}
+@keyframes brksmoke{0%{transform:translateY(3px);opacity:0}40%{opacity:.6}100%{transform:translateY(-6px);opacity:0}}
+
+/* screen break: the game level. The ground fills the bottom 20%. */
+.brk-screen .brk-title{font-family:Bungee,sans-serif;font-weight:400;font-size:clamp(16px,3vh,26px)}
+.brk-screen .brk-clock{font-family:Bungee,sans-serif;font-size:min(25vw,32vh,270px);margin:.1em 0 .2em}
+.brk-screen .brk-digit{width:.76em}
+.brk-screen .brk-colon{width:.4em}
+.brk-screen .brk-actions button{border:3px solid #FFFFFF;border-radius:0}
+.brk-pxstar{width:4px;height:4px;animation:brkblink 2.4s steps(2,jump-none) infinite}
+.brk-city{left:0;width:100%;bottom:20%;height:24%}
+.brk-bit{width:min(9vh,13vw,84px);animation:brkbob 2s steps(4) infinite alternate}
+.brk-bit1{left:9%;top:15%}
+.brk-bit2{right:10%;top:11%;animation-delay:-.7s}
+.brk-bit3{left:12%;top:58%;animation-delay:-1.2s}
+.brk-bit4{right:9%;top:56%;animation-delay:-1.7s}
+.brk-level{left:0;right:0;bottom:20%;height:0}
+.brk-level>*{position:absolute;bottom:0}
+.brk-coin{width:min(3.6vh,5.6vw);translate:-50%;bottom:1.4vh!important;animation:brkspin 1.2s steps(6) infinite}
+.brk-goal{right:3%;width:min(13vh,17vw)}
+.brk-runner{translate:-50%;transition:left 1s linear}
+.brk-buddy{display:block;width:min(11vh,15vw);animation:brkhop 1s infinite;transform-origin:50% 100%}
+.brk-ground{left:0;right:0;bottom:0;height:20%;background-size:100% 100%,32px 24px,48px 36px,48px 36px;background-position:0 0,0 0,0 24px,0 24px;background-repeat:no-repeat,repeat-x,repeat,repeat}
+@keyframes brkblink{0%{opacity:1}100%{opacity:.25}}
+@keyframes brkbob{to{transform:translateY(-14px)}}
+@keyframes brkspin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.2)}}
+@keyframes brkhop{0%,100%{transform:scale(1.08,.9);animation-timing-function:cubic-bezier(.2,.7,.5,1)}12%{transform:scale(1)}45%{transform:translateY(-32%);animation-timing-function:cubic-bezier(.5,0,.8,.3)}85%{transform:scale(1)}}
+
+@media (max-height:480px){
+  .brk{padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}
+  .brk-screen .brk-info{padding:0 0 9vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .brk,.brk *{animation:none!important;transition:none!important}
+  .brk-smoke{opacity:.5}
+}

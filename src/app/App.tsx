@@ -105,6 +105,7 @@ export function initialState(t0: number = Date.now()) {
     rName: '',
     rCost: '',
     brk: null,
+    brkMin: false,
     now: t0,
     confetti: [],
     fireworks: [],
