@@ -4,7 +4,9 @@ import type { V } from '../../app/viewTypes';
 import { ClassicPickerCard } from '../../games/classic/ClassicPickerCard';
 import { LootBoxPickerCard } from '../../games/lootbox/LootBoxPickerCard';
 import { PachislotPickerCard } from '../../games/pachislot/PachislotPickerCard';
+import { PrizeWheelPickerCard } from '../../games/prizewheel/PrizeWheelPickerCard';
 import { PullTabPickerCard } from '../../games/pulltab/PullTabPickerCard';
+import { RoulettePickerCard } from '../../games/roulette/RoulettePickerCard';
 import { ScratchPickerCard } from '../../games/scratch/ScratchPickerCard';
 import { VideoPickerCard } from '../../games/video/VideoPickerCard';
 
@@ -14,9 +16,9 @@ export function MachinePicker({ v }: { v: V }) {
       {v.rollChoose ? (
         <>
           <div
-            className="pop"
+            className="pop m-picker"
             style={{
-              width: '880px',
+              width: '1010px',
               maxWidth: 'calc(100vw - 24px)',
               background: v.T.panel,
               border: `1px solid ${v.T.line}`,
@@ -56,12 +58,17 @@ export function MachinePicker({ v }: { v: V }) {
             <h2 style={{ margin: '0', textAlign: 'center', fontFamily: 'Bungee, sans-serif', fontSize: '24px', color: v.T.text }}>
               Choose your game
             </h2>
-            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px' }}>
+            <div
+              className="m-picks"
+              style={{ alignSelf: 'center', maxWidth: '940px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px' }}
+            >
               <ClassicPickerCard v={v} />
               <VideoPickerCard v={v} />
               <PachislotPickerCard v={v} />
               <ScratchPickerCard v={v} />
               <PullTabPickerCard v={v} />
+              <PrizeWheelPickerCard v={v} />
+              <RoulettePickerCard v={v} />
               <LootBoxPickerCard v={v} />
             </div>
             <p style={{ margin: '0', textAlign: 'center', fontSize: '12px', color: v.T.muted }}>Same odds and payouts on every game.</p>

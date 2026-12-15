@@ -148,7 +148,7 @@ function Result({ v }: { v: V }) {
         </div>
         <div style={{ fontSize: '12px', color: T.text }}>{v.resDetail}</div>
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+      <div className="m-dock" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
         <button
           onClick={v.collect}
           className="readyg"
@@ -256,7 +256,7 @@ export function LootBox({ v }: { v: V }) {
             {v.lbHint}
           </div>
           <PayTable v={v} />
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <div className="m-dock" style={{ display: 'flex', justifyContent: 'center' }}>
             <button
               onClick={v.lbReady ? v.lbOpen : v.lbSkip}
               style={{

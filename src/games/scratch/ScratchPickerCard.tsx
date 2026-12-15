@@ -5,6 +5,7 @@ import type { V } from '../../app/viewTypes';
 export function ScratchPickerCard({ v }: { v: V }) {
   return (
     <div
+      className="m-pick"
       style={{
         flex: '1 1 172px',
         maxWidth: '250px',
@@ -18,7 +19,7 @@ export function ScratchPickerCard({ v }: { v: V }) {
         border: `2px solid ${v.T.line}`,
       }}
     >
-      <div style={{ height: '160px', display: 'flex', alignItems: 'center' }}>
+      <div className="m-pick-art" style={{ height: '160px', display: 'flex', alignItems: 'center' }}>
         <div aria-hidden="true" style={{ width: '100px', transform: 'rotate(-4deg)', filter: `drop-shadow(0 0 14px ${v.T.neonGlow})` }}>
           <div
             className="sctix mini"
@@ -126,7 +127,7 @@ export function ScratchPickerCard({ v }: { v: V }) {
           whiteSpace: 'nowrap',
         }}
       >
-        Play scratcher
+        Play <span className="m-pick-name">scratcher</span>
       </button>
     </div>
   );

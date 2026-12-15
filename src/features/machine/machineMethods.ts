@@ -48,7 +48,7 @@ export const machineMethods = {
       fp.psLamp = false;
       fp.psReach = false;
     }
-    // Ticket games (scratch card, pull tab, loot box) are rolled up front: the player then reveals the result.
+    // Ticket games (scratch card, pull tab, wheel spin, roulette, loot box) are rolled up front: the player then reveals the result.
     const game = GAMES[mode];
     if (game && game.kind === 'ticket') {
       const tier = rollTier();
@@ -79,7 +79,7 @@ export const machineMethods = {
   },
   pull() {
     const R = this.state.roll;
-    if (!R || R.phase !== 'ready' || (GAMES[R.mode] && GAMES[R.mode].kind === 'ticket')) return;
+    if (!R || R.phase !== 'ready' || GAMES[R.mode]?.kind === 'ticket') return;
     this.sfx('pull');
     try {
       if (navigator.vibrate) navigator.vibrate(20);
@@ -320,6 +320,15 @@ export const machineMethods = {
     } catch (e) {}
     this.later(() => this.setState({ shake: false }), 600);
     this.later(() => this.setState({ confetti: [], fireworks: [], flash: false }), 3200);
+  },
+  /** On a phone, scrolls the result panel clear of the pinned Collect button if it is out of view. */
+  showResult() {
+    if (!window.matchMedia?.('(max-width: 640px)').matches) return;
+    // After the panel's pop-in, which starts small and would measure short.
+    this.later(() => {
+      const el = document.querySelector('.m-machine [aria-live] .pop, .m-machine .pop[aria-live]');
+      el?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    }, 550);
   },
   collect() {
     this.setState({ roll: null });

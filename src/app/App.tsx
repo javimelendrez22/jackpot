@@ -19,6 +19,8 @@ import { machineMethods } from '../features/machine/machineMethods';
 import { pachislotMethods } from '../games/pachislot/logic';
 import { scratchMethods, scratchInit } from '../games/scratch/logic';
 import { pulltabMethods } from '../games/pulltab/logic';
+import { prizewheelMethods } from '../games/prizewheel/logic';
+import { rouletteMethods } from '../games/roulette/logic';
 import { lootboxMethods } from '../games/lootbox/logic';
 
 export interface AppProps {
@@ -140,6 +142,7 @@ export class App extends Component<AppProps, any> {
   componentDidMount() {
     const saved = loadSave(this.storage);
     if (saved) this.setState(saved);
+    this.paintBrowser();
     this.tick = setInterval(() => {
       this.setState({ now: Date.now() });
       this.ensureBounty();
@@ -156,8 +159,10 @@ export class App extends Component<AppProps, any> {
     this.timers.forEach((t) => clearTimeout(t));
   }
 
-  componentDidUpdate() {
+  componentDidUpdate(_props: AppProps, prev: any) {
     const s = this.state;
+    if (prev.theme !== s.theme) this.paintBrowser();
+    if (s.roll?.phase === 'done' && prev.roll?.phase === 'spinning') this.showResult();
     if ((this._rsF || 0) !== s.resetStep) {
       const was = this._rsF || 0;
       this._rsF = s.resetStep;
@@ -194,6 +199,8 @@ Object.assign(
   pachislotMethods,
   scratchMethods,
   pulltabMethods,
+  prizewheelMethods,
+  rouletteMethods,
   lootboxMethods,
 );
 

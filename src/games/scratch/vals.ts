@@ -4,7 +4,7 @@ import { money } from '../../core/util';
 import { SC, SC_MULT, SC0, scNm } from './build';
 
 export function scratchVals({ app, s, T, X, R, phase, mode, base: b, sym }: ValsCtx) {
-  const tix = R && R.ticket ? R.ticket : null;
+  const tix = R && R.mode === 'scratch' && R.ticket ? R.ticket : null;
   const rev = s.scRev || [];
   const grid = tix ? tix.grid : SC0;
   const doneSc = phase === 'done' && mode === 'scratch';

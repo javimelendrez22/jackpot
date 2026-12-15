@@ -468,7 +468,7 @@ export function PullTab({ v }: { v: V }) {
                       </Fragment>
                     ))}
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'center' }}>
+                  <div className="m-dock" style={{ display: 'flex', justifyContent: 'center' }}>
                     <button
                       onClick={v.ptOpenAll}
                       style={{
@@ -554,7 +554,7 @@ export function PullTab({ v }: { v: V }) {
                     </div>
                     <div style={{ fontSize: '12px', color: v.T.text }}>{v.resDetail}</div>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'center' }}>
+                  <div className="m-dock" style={{ display: 'flex', justifyContent: 'center' }}>
                     <button
                       onClick={v.collect}
                       className="readyg"
@@ -592,6 +592,7 @@ export function PullTab({ v }: { v: V }) {
                 </>
               ) : null}
               <div
+                className="m-hide"
                 aria-hidden="true"
                 style={{
                   display: 'flex',

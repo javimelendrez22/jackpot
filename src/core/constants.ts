@@ -130,6 +130,8 @@ export const MODE_NAME = {
   pachislot: 'Pachislot',
   scratch: 'Scratch card',
   pulltab: 'Pull tab',
+  prizewheel: 'Wheel Spin',
+  roulette: 'Roulette',
   lootbox: 'Loot box',
 };
 export const SAVE = [

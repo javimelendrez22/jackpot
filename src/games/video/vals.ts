@@ -6,20 +6,10 @@ import { GRID0, LINES, LINE_COLORS } from './build';
 
 export function videoVals(c: ValsCtx) {
   const { app, s, T, R, phase, mode, base: b } = c;
-  const vwc =
-    R && mode !== 'classic' && mode !== 'pachislot' && mode !== 'scratch' && mode !== 'pulltab' && mode !== 'lootbox' && !s.spinning
-      ? s.winCells || []
-      : [];
+  const vwc = R && mode === 'video' && !s.spinning ? s.winCells || [] : [];
   const vli = vwc.length >= 3 ? LINES.findIndex((L) => vwc.every((q) => L[q[0]] === q[1])) : -1;
   return {
-    isVideo:
-      !!R &&
-      phase !== 'choose' &&
-      mode !== 'classic' &&
-      mode !== 'pachislot' &&
-      mode !== 'scratch' &&
-      mode !== 'pulltab' &&
-      mode !== 'lootbox',
+    isVideo: !!R && phase !== 'choose' && mode === 'video',
     pickVideo: () => app.pickMachine('video'),
     pots: [
       ['Grand', 10, '#FF2D55', 'five 7s'],

@@ -5,6 +5,7 @@ export function LootBoxPickerCard({ v }: { v: V }) {
   const T = v.T;
   return (
     <div
+      className="m-pick"
       style={{
         flex: '1 1 172px',
         maxWidth: '250px',
@@ -18,8 +19,13 @@ export function LootBoxPickerCard({ v }: { v: V }) {
         border: `2px solid ${T.line}`,
       }}
     >
-      <div style={{ height: '160px', display: 'flex', alignItems: 'center', filter: `drop-shadow(0 0 14px ${T.accGlow2})` }}>
-        <LootCrate v={v} hits={1} width={136} />
+      <div
+        className="m-pick-art"
+        style={{ height: '160px', display: 'flex', alignItems: 'center', filter: `drop-shadow(0 0 14px ${T.accGlow2})` }}
+      >
+        <div>
+          <LootCrate v={v} hits={1} width={136} />
+        </div>
       </div>
       <div style={{ fontFamily: 'Bungee, sans-serif', fontSize: '20px', color: T.text }}>Loot box</div>
       <div style={{ fontSize: '13px', color: T.muted, textAlign: 'center' }}>{v.isXmas ? 'Cash and ornaments' : 'Cash and gems'}</div>
@@ -38,10 +44,9 @@ export function LootBoxPickerCard({ v }: { v: V }) {
           fontFamily: 'Bungee, sans-serif',
           fontSize: '14px',
           whiteSpace: 'nowrap',
-          marginTop: 'auto',
         }}
       >
-        Play loot box
+        Play <span className="m-pick-name">loot box</span>
       </button>
     </div>
   );

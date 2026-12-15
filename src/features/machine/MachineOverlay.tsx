@@ -3,8 +3,10 @@ import type { V } from '../../app/viewTypes';
 import { MachinePicker } from './MachinePicker';
 import { ClassicMachine } from '../../games/classic/ClassicMachine';
 import { Pachislot } from '../../games/pachislot/Pachislot';
+import { PrizeWheel } from '../../games/prizewheel/PrizeWheel';
 import { LootBox } from '../../games/lootbox/LootBox';
 import { PullTab } from '../../games/pulltab/PullTab';
+import { Roulette } from '../../games/roulette/Roulette';
 import { ScratchCard } from '../../games/scratch/ScratchCard';
 import { VideoSlot } from '../../games/video/VideoSlot';
 
@@ -14,6 +16,9 @@ export function MachineOverlay({ v }: { v: V }) {
       {v.showMachine ? (
         <>
           <div
+            // A new key per step, so a scrolled picker never leaves the machine scrolled too.
+            key={v.rollChoose ? 'pick' : 'play'}
+            className="m-dialog m-machine"
             role="dialog"
             aria-modal="true"
             aria-label="Prize game"
@@ -32,6 +37,8 @@ export function MachineOverlay({ v }: { v: V }) {
               <MachinePicker v={v} />
               <ScratchCard v={v} />
               <PullTab v={v} />
+              <PrizeWheel v={v} />
+              <Roulette v={v} />
               <LootBox v={v} />
               <VideoSlot v={v} />
               <Pachislot v={v} />

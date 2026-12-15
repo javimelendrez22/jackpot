@@ -18,7 +18,7 @@ import { VaultPage } from '../features/vault/VaultPage';
 export function AppView({ v }: { v: V }) {
   return (
     <div
-      className={v.themeCls}
+      className={`m-page ${v.themeCls}`}
       style={{
         minHeight: '100vh',
         boxSizing: 'border-box',
@@ -28,7 +28,7 @@ export function AppView({ v }: { v: V }) {
         padding: '24px 20px 56px',
       }}
     >
-      <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+      <div className="m-stack" style={{ maxWidth: '1240px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '18px' }}>
         <Header v={v} />
         <NavTabs v={v} />
         <HappyHourBanner v={v} />
