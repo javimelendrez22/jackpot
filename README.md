@@ -19,6 +19,10 @@ npm run check    # type-check + tests
 npm run build    # static site in dist/, host anywhere
 ```
 
+## Hosting
+
+The app is hosted with GitHub Pages at https://javimelendrez22.github.io/jackpot/. Every push to `main` runs the checks and, if they pass, publishes the new version (`.github/workflows/deploy.yml`).
+
 ## Your data
 
 Progress is saved in your browser (localStorage), so it stays on that device and that browser. To move it:
