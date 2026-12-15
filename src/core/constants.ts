@@ -133,6 +133,7 @@ export const MODE_NAME = {
   prizewheel: 'Wheel Spin',
   roulette: 'Roulette',
   lootbox: 'Loot box',
+  blindbox: 'Blind box',
 };
 export const SAVE = [
   'tasks',

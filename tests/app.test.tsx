@@ -1,7 +1,7 @@
 import { createRef } from 'react';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 import { App } from '../src/app/App';
-import { makeTier } from '../src/core/odds';
+import { ODDS, makeTier } from '../src/core/odds';
 import { GAMES } from '../src/games/registry';
 import { THEMES } from '../src/core/theme';
 import { KEY } from '../src/core/constants';
@@ -55,7 +55,9 @@ describe('the app', () => {
       expect(
         screen.getByRole('button', {
           name: new RegExp(
-            'Play ' + ({ pulltab: 'pull', scratch: 'scratcher', prizewheel: 'wheel', lootbox: 'loot box' }[g.id as string] ?? g.id),
+            'Play ' +
+              ({ pulltab: 'pull', scratch: 'scratcher', prizewheel: 'wheel', lootbox: 'loot box', blindbox: 'blind box' }[g.id as string] ??
+                g.id),
           ),
         }),
       ).toBeTruthy();
@@ -75,6 +77,7 @@ describe('the app', () => {
       prizewheel: 'isPrizeWheel',
       roulette: 'isRoulette',
       lootbox: 'isLoot',
+      blindbox: 'isBlindBox',
     };
     expect(
       Object.entries(flags)
@@ -205,6 +208,66 @@ describe('the app', () => {
       act(() => vi.advanceTimersByTime(1000));
       expect(app.state.roll.phase).toBe('done');
       expect(app.state.ledger.filter((e: any) => e.src === 'spin').length).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.each([false, true])('a blind box pays what its bear is listed at (Free Play: %s)', (free) => {
+    vi.useFakeTimers();
+    try {
+      for (const { 0: k } of ODDS) {
+        const { app, unmount } = mount({ ...base, chips: 1, jackpot: 0, chestPts: 0 });
+        act(() => (free ? app.startFree() : app.complete('t1')));
+        act(() => app.pickMachine('blindbox'));
+        const ticket = { ...GAMES.blindbox.build(k, false), tier: makeTier(k), serial: '1' };
+        act(() => app.setState({ roll: { ...app.state.roll, ticket } }));
+        const row = (name: string) => app.renderVals().bbPay.find((p: any) => p.name === name);
+        act(() => screen.getByRole('button', { name: 'Shake the box' }).click());
+        fireEvent.change(screen.getByRole('slider', { name: 'Tear the strip' }), { target: { value: '60' } });
+        expect(app.state.bb).toMatchObject({ shakes: 1, tear: 60 });
+        act(() => screen.getByRole('button', { name: 'Tear it open' }).click());
+        act(() => screen.getAllByRole('button', { name: 'Open the bag' })[0].click());
+        expect(app.state.roll.phase).toBe('spinning');
+        // On the way there, the bag never glows for a rarer bear than the one inside.
+        const ranks = { WIN: 1, DOUBLE: 2, 'MEGA WIN': 3, JACKPOT: 4 } as Record<string, number>;
+        for (let t = 0; t < 4000 && app.state.roll.phase === 'spinning'; t += 50) {
+          expect(app.renderVals().bbGlow).toBeLessThanOrEqual(ranks[k] ?? 0);
+          act(() => void vi.advanceTimersByTime(50));
+        }
+        expect(app.state.roll.phase).toBe('done');
+        const v = app.renderVals();
+        const listed = row(v.bbRarity === 'No costume' ? v.bbBear.name : v.bbRarity);
+        expect('$' + app.state.result.coins).toBe(listed.cash);
+        expect(app.state.coins).toBe(free ? 0 : Math.round((25 * makeTier(k).m) / 2));
+        expect(app.state.xp > 0 || app.state.level > 1).toBe(!free);
+        unmount();
+      }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('a skipped blind box leaves the next one alone, and a reload keeps the same bear', () => {
+    vi.useFakeTimers();
+    try {
+      const { app, mem, unmount } = mount({ ...base, chips: 2 });
+      act(() => app.startFree());
+      act(() => app.pickMachine('blindbox'));
+      act(() => app.bbTear(100));
+      act(() => app.bbOpenBag());
+      act(() => app.bbSkip());
+      expect(app.state.roll.phase).toBe('done');
+      act(() => app.freeAgain());
+      act(() => app.pickMachine('blindbox'));
+      expect(app.renderVals().bbSealed).toBe(true);
+      act(() => void vi.advanceTimersByTime(6000));
+      expect(app.state.roll.phase).toBe('ready');
+      const { grid } = app.state.roll.ticket;
+      unmount();
+      const again = mount(JSON.parse(mem.m[KEY])).app;
+      expect(again.renderVals().bbSealed).toBe(true);
+      expect(again.state.roll.ticket.grid).toEqual(grid);
     } finally {
       vi.useRealTimers();
     }

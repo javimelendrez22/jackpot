@@ -22,6 +22,7 @@ import { pulltabMethods } from '../games/pulltab/logic';
 import { prizewheelMethods } from '../games/prizewheel/logic';
 import { rouletteMethods } from '../games/roulette/logic';
 import { lootboxMethods } from '../games/lootbox/logic';
+import { blindboxMethods } from '../games/blindbox/logic';
 
 export interface AppProps {
   /** Tasks per day that unlock the daily wheel. */
@@ -84,6 +85,7 @@ export function initialState(t0: number = Date.now()) {
     ptGone: [false, false, false, false, false],
     ptPull: null,
     lbHits: 0,
+    bb: null,
     psStrips: [],
     psStopped: [true, true, true],
     psReach: false,
@@ -202,6 +204,7 @@ Object.assign(
   prizewheelMethods,
   rouletteMethods,
   lootboxMethods,
+  blindboxMethods,
 );
 
 // Re-exported for tests and tools.

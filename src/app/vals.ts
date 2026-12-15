@@ -28,6 +28,7 @@ import { pulltabVals } from '../games/pulltab/vals';
 import { prizewheelVals } from '../games/prizewheel/vals';
 import { rouletteVals } from '../games/roulette/vals';
 import { lootboxVals } from '../games/lootbox/vals';
+import { blindboxVals } from '../games/blindbox/vals';
 
 /** What each game's vals() receives. */
 export interface ValsCtx {
@@ -513,6 +514,7 @@ export function buildVals(app: any) {
     ...prizewheelVals(ctx),
     ...rouletteVals(ctx),
     ...lootboxVals(ctx),
+    ...blindboxVals(ctx),
 
     // ---------- theme, effects, reset, backup
     T,
