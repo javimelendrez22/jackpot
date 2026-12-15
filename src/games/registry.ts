@@ -10,6 +10,7 @@ import { buildPull } from './pulltab/build';
 import { buildPrizeWheel } from './prizewheel/build';
 import { buildRoulette } from './roulette/build';
 import { buildLoot } from './lootbox/build';
+import { buildPack } from './packs/build';
 import { buildBlindBox } from './blindbox/build';
 
 export const GAMES: Record<GameId, GameDef> = {
@@ -21,6 +22,7 @@ export const GAMES: Record<GameId, GameDef> = {
   prizewheel: { id: 'prizewheel', name: 'Wheel Spin', kind: 'ticket', build: (k, x) => buildPrizeWheel(k, x) },
   roulette: { id: 'roulette', name: 'Roulette', kind: 'ticket', build: (k) => buildRoulette(k) },
   lootbox: { id: 'lootbox', name: 'Loot box', kind: 'ticket', build: (k, x) => buildLoot(k, x) },
+  packs: { id: 'packs', name: 'Card pack', kind: 'ticket', build: (k) => buildPack(k) },
   blindbox: { id: 'blindbox', name: 'Blind box', kind: 'ticket', build: (k, x) => buildBlindBox(k, x) },
 };
 

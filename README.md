@@ -10,6 +10,7 @@ A casino-style to-do list. Finish a task, then pick a machine and play for the r
 - **Wheel Spin**: spin a 16-segment prize wheel
 - **Roulette**: spin the ball, and win the chip on the number it stops on
 - **Loot box**: break the lock and see which cash and gem prize it stops on
+- **Card pack**: rip open a pack of baseball cards and trade in the best one, where a rarer card is worth more cash
 - **Blind box**: tear open a toy box and see which costumed bear is inside; rarer bears pay more
 
 Every machine has the same odds: 45% win, 55% lose. A losing spin still gives you the task's XP. There's also a hot task, bounties, combos, a jackpot meter, a loot chest, gems, VIP tiers, a daily wheel, achievements, Happy Hour, breaks you can buy, Neon Chips for Free Play, and a Christmas mode.

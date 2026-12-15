@@ -1,6 +1,7 @@
 // Converted from the Design canvas file Main.dc.html. Edit freely: this is now the source.
 import type { V } from './viewTypes';
 import { BreakBanner } from '../features/banners/BreakBanner';
+import { BreakScreen } from '../features/breaks/BreakScreen';
 import { HappyHourBanner } from '../features/banners/HappyHourBanner';
 import { StreakBanner } from '../features/banners/StreakBanner';
 import { Celebrations } from '../features/effects/Celebrations';
@@ -28,17 +29,21 @@ export function AppView({ v }: { v: V }) {
         padding: '24px 20px 56px',
       }}
     >
-      <div className="m-stack" style={{ maxWidth: '1240px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '18px' }}>
-        <Header v={v} />
-        <NavTabs v={v} />
-        <HappyHourBanner v={v} />
-        <BreakBanner v={v} />
-        <StreakBanner v={v} />
-        <TasksPage v={v} />
-        <RewardsPage v={v} />
-        <VaultPage v={v} />
+      {/* A full-screen break hides the page, so nothing behind it can be seen, clicked or tabbed to. */}
+      <div inert={v.brkFull} style={{ visibility: v.brkFull ? 'hidden' : undefined }}>
+        <div className="m-stack" style={{ maxWidth: '1240px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          <Header v={v} />
+          <NavTabs v={v} />
+          <HappyHourBanner v={v} />
+          <BreakBanner v={v} />
+          <StreakBanner v={v} />
+          <TasksPage v={v} />
+          <RewardsPage v={v} />
+          <VaultPage v={v} />
+        </div>
+        <MachineOverlay v={v} />
       </div>
-      <MachineOverlay v={v} />
+      <BreakScreen v={v} />
       <Snow v={v} />
       <Celebrations v={v} />
       <Flash v={v} />

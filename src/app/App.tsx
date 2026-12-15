@@ -22,6 +22,7 @@ import { pulltabMethods } from '../games/pulltab/logic';
 import { prizewheelMethods } from '../games/prizewheel/logic';
 import { rouletteMethods } from '../games/roulette/logic';
 import { lootboxMethods } from '../games/lootbox/logic';
+import { packsMethods } from '../games/packs/logic';
 import { blindboxMethods } from '../games/blindbox/logic';
 
 export interface AppProps {
@@ -85,6 +86,8 @@ export function initialState(t0: number = Date.now()) {
     ptGone: [false, false, false, false, false],
     ptPull: null,
     lbHits: 0,
+    pkStep: 0,
+    pkCharge: false,
     bb: null,
     psStrips: [],
     psStopped: [true, true, true],
@@ -107,6 +110,7 @@ export function initialState(t0: number = Date.now()) {
     rName: '',
     rCost: '',
     brk: null,
+    brkMin: false,
     now: t0,
     confetti: [],
     fireworks: [],
@@ -204,6 +208,7 @@ Object.assign(
   prizewheelMethods,
   rouletteMethods,
   lootboxMethods,
+  packsMethods,
   blindboxMethods,
 );
 

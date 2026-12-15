@@ -10,8 +10,10 @@ import { scEval, SC_WIN, SC0 } from '../src/games/scratch/build';
 import { ptEval, PT_WIN, PT0 } from '../src/games/pulltab/build';
 import { PW_NEAR, PW_STEP, pwTurn } from '../src/games/prizewheel/build';
 import { ROULETTE0 } from '../src/games/roulette/build';
-import { lbEval, lbGem, LB_LAND, LB_W } from '../src/games/lootbox/build';
+import { PK_HIT, PK_N } from '../src/games/packs/build';
+import { SETS } from '../src/games/packs/sets';
 import { BB_SERIES } from '../src/games/blindbox/build';
+import { lbEval, lbGem, LB_LAND, LB_W } from '../src/games/lootbox/build';
 
 const TIERS = ODDS.map(([k]) => k) as TierKey[];
 const RUNS = 300;
@@ -60,6 +62,12 @@ const readPay: Record<string, (g: any) => string> = {
   },
   // The card under the marker is the prize.
   lootbox: (g) => (g[LB_LAND] === 'EMPTY' ? 'NONE' : g[LB_LAND]),
+  // Every card that can be traded, added up: two of them would be two prizes.
+  packs: (g) => {
+    const pays: Record<string, string> = { LEGENDARY: 'JACKPOT', ULTRA: 'MEGA WIN', RARE: 'DOUBLE', UNCOMMON: 'WIN' };
+    const hits = g.filter((c: any) => c.rarity !== 'COMMON' && c.rarity !== 'MISPRINT');
+    return hits.length > 1 ? 'BAD' : hits.length ? (pays[hits[0].rarity] ?? 'BAD') : 'NONE';
+  },
   // The rarity the bear is listed under is the prize. A bear without a costume pays nothing.
   blindbox: (g) => {
     if (g.bear === BB_SERIES.blank.id) return 'NONE';
@@ -100,6 +108,7 @@ const looksNear: Record<string, (g: any) => boolean> = {
   scratch: (g) => scEval(g) === 'SO CLOSE',
   pulltab: (g) => ptEval(g) === 'SO CLOSE',
   lootbox: (g) => lbEval(g) === 'SO CLOSE',
+  packs: (g) => g.filter((c: any) => c.rarity === 'MISPRINT').length === 1,
   blindbox: (g) => BB_SERIES.bears.secret.some((b) => b.id === g.next),
   prizewheel: (g) => pwGap(g) <= PW_NEAR,
   roulette: besideBig,
@@ -172,6 +181,30 @@ describe('loot box', () => {
       const { grid } = GAMES.lootbox.build(k, false);
       expect(lbGem(grid[LB_LAND], LB_LAND, tier)).toBe(tier.gem);
     }
+  });
+});
+
+describe('card pack', () => {
+  it.each(TIERS)('%s: five different cards, each drawn at its own rarity, with the prize last', (tier) => {
+    for (let i = 0; i < RUNS; i++) {
+      const out = GAMES.packs.build(tier, false) as any;
+      const set = SETS[out.set];
+      expect(new Set(out.grid.map((c: any) => c.id)).size).toBe(PK_N);
+      out.grid.forEach((c: any, j: number) => {
+        const own = set.cards.find((d) => d.id === c.id)!.rarity;
+        expect(own).toBe(c.rarity === 'MISPRINT' ? 'LEGENDARY' : c.rarity);
+        if (j !== PK_HIT) expect(c.rarity).toBe('COMMON');
+      });
+      // Only a near miss has a misprint in it.
+      expect(out.grid.some((c: any) => c.rarity === 'MISPRINT')).toBe(tier === 'SO CLOSE');
+    }
+  });
+
+  it.each(Object.values(SETS))('the $id set has enough cards of every rarity', (set) => {
+    const n = (r: string) => set.cards.filter((c) => c.rarity === r).length;
+    expect(n('COMMON')).toBeGreaterThanOrEqual(PK_N);
+    for (const r of ['UNCOMMON', 'RARE', 'ULTRA', 'LEGENDARY']) expect(n(r)).toBeGreaterThan(0);
+    expect(new Set(set.cards.map((c) => c.id)).size).toBe(set.cards.length);
   });
 });
 

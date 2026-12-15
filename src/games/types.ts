@@ -15,7 +15,8 @@ export interface Outcome {
   key?: string;
 }
 
-export type GameId = 'classic' | 'video' | 'pachislot' | 'scratch' | 'pulltab' | 'prizewheel' | 'roulette' | 'lootbox' | 'blindbox';
+export type GameId =
+  'classic' | 'video' | 'pachislot' | 'scratch' | 'pulltab' | 'prizewheel' | 'roulette' | 'lootbox' | 'packs' | 'blindbox';
 
 export interface GameDef {
   id: GameId;

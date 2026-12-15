@@ -56,8 +56,14 @@ describe('the app', () => {
         screen.getByRole('button', {
           name: new RegExp(
             'Play ' +
-              ({ pulltab: 'pull', scratch: 'scratcher', prizewheel: 'wheel', lootbox: 'loot box', blindbox: 'blind box' }[g.id as string] ??
-                g.id),
+              ({
+                pulltab: 'pull',
+                scratch: 'scratcher',
+                prizewheel: 'wheel',
+                lootbox: 'loot box',
+                packs: 'card pack',
+                blindbox: 'blind box',
+              }[g.id as string] ?? g.id),
           ),
         }),
       ).toBeTruthy();
@@ -77,6 +83,7 @@ describe('the app', () => {
       prizewheel: 'isPrizeWheel',
       roulette: 'isRoulette',
       lootbox: 'isLoot',
+      packs: 'isPacks',
       blindbox: 'isBlindBox',
     };
     expect(
@@ -206,6 +213,71 @@ describe('the app', () => {
       act(() => vi.advanceTimersByTime(5000));
       expect(app.state.roll.phase).toBe('spinning');
       act(() => vi.advanceTimersByTime(1000));
+      expect(app.state.roll.phase).toBe('done');
+      expect(app.state.ledger.filter((e: any) => e.src === 'spin').length).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.each([false, true])('a card pack pays what its best card says (Free Play: %s)', (free) => {
+    vi.useFakeTimers();
+    try {
+      for (const k of ['JACKPOT', 'MEGA WIN', 'DOUBLE', 'WIN', 'SO CLOSE', 'NO WIN'] as const) {
+        const { app, unmount } = mount({ ...base, chips: 1, jackpot: 0, chestPts: 0 });
+        act(() => (free ? app.startFree() : app.complete('t1')));
+        act(() => app.pickMachine('packs'));
+        const ticket = { ...GAMES.packs.build(k, false), tier: makeTier(k), serial: '1' };
+        act(() => app.setState({ roll: { ...app.state.roll, ticket } }));
+        act(() => screen.getByRole('button', { name: 'Rip open the pack' }).click());
+        act(() => void vi.advanceTimersByTime(900));
+        for (let i = 1; i <= 5; i++) act(() => screen.getByRole('button', { name: `Flip card ${i} of 5` }).click());
+        expect(app.state.roll.phase).toBe('spinning');
+        const before = app.state.coins;
+        act(() => void vi.advanceTimersByTime(3500));
+        expect(app.state.roll.phase).toBe('done');
+        // Read the cash off the cards themselves.
+        const best = Math.max(...app.renderVals().pkCards.map((c: any) => Number(c.cash.slice(1))));
+        expect(best).toBe(Math.round((25 * makeTier(k).m) / 2));
+        expect(app.state.result.coins).toBe(best);
+        expect(app.state.coins - before).toBe(free ? 0 : best);
+        expect(app.state.xp > 0 || app.state.level > 1).toBe(!free);
+        unmount();
+      }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('revealing a whole card pack at once pays once, and leaves the next pack alone', () => {
+    vi.useFakeTimers();
+    try {
+      const { app } = mount({ ...base, chips: 1 });
+      act(() => app.complete('t1'));
+      act(() => app.pickMachine('packs'));
+      act(() =>
+        app.setState({ roll: { ...app.state.roll, ticket: { ...GAMES.packs.build('JACKPOT', false), tier: makeTier('JACKPOT') } } }),
+      );
+      act(() => app.pkRip());
+      act(() => void vi.advanceTimersByTime(900));
+      for (let i = 0; i < 5; i++) act(() => app.pkFlip());
+      expect(app.state.pkCharge).toBe(true);
+      const all = () => act(() => screen.getByRole('button', { name: 'Reveal all' }).click());
+      all();
+      all();
+      act(() => void vi.advanceTimersByTime(1900));
+      expect(app.state.roll.phase).toBe('done');
+      expect(app.state.totalDone).toBe(1);
+      expect(app.state.ledger.filter((e: any) => e.src === 'spin')).toMatchObject([{ cash: 125, mode: 'packs' }]);
+
+      act(() => app.collect());
+      act(() => app.startFree());
+      act(() => app.pickMachine('packs'));
+      act(() => void vi.advanceTimersByTime(5000));
+      expect(app.state.roll.phase).toBe('ready');
+      expect(app.state.pkStep).toBe(0);
+      all();
+      act(() => void vi.advanceTimersByTime(3000));
       expect(app.state.roll.phase).toBe('done');
       expect(app.state.ledger.filter((e: any) => e.src === 'spin').length).toBe(1);
     } finally {

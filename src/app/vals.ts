@@ -28,6 +28,7 @@ import { pulltabVals } from '../games/pulltab/vals';
 import { prizewheelVals } from '../games/prizewheel/vals';
 import { rouletteVals } from '../games/roulette/vals';
 import { lootboxVals } from '../games/lootbox/vals';
+import { packsVals } from '../games/packs/vals';
 import { blindboxVals } from '../games/blindbox/vals';
 
 /** What each game's vals() receives. */
@@ -282,6 +283,14 @@ export function buildVals(app: any) {
       brkTitle: on ? (real ? 'Real break · ' : 'Screen break · ') + b.min + ' min' : '',
       brkSub: real ? 'Screens off. Walk away, a bell rings when time is up.' : 'Enjoy it. A bell rings when time is up.',
       endBreak: () => app.endBreak(),
+      brkFull: on && !s.brkMin,
+      brkReal: real,
+      brkPct: on ? Math.min(1, Math.max(0, 1 - (b.until - s.now) / (b.min * 60000))) : 0,
+      brkHide: () => app.minimizeBreak(),
+      brkShow: () => app.showBreak(),
+      brkKey: (e) => {
+        if (e.key === 'Escape') app.minimizeBreak();
+      },
       brkGroups: groups,
       brkRealToday: mins.real + ' min',
       brkScreenToday: mins.screen + ' min',
@@ -514,6 +523,7 @@ export function buildVals(app: any) {
     ...prizewheelVals(ctx),
     ...rouletteVals(ctx),
     ...lootboxVals(ctx),
+    ...packsVals(ctx),
     ...blindboxVals(ctx),
 
     // ---------- theme, effects, reset, backup

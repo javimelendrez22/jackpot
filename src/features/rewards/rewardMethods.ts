@@ -13,30 +13,48 @@ export const rewardMethods = {
       ledger: s.ledger,
       earnedBy: s.earnedBy,
       brk: { kind, min, until: Date.now() + min * 60000 },
-      confetti: this.makeRain(10, 20),
+      brkMin: false,
+      now: Date.now(),
+      // A real break starts quietly.
+      confetti: real ? [] : this.makeRain(10, 20),
     };
     bank(n, 'reward', -cost, label, { brk: kind, min });
+    this._brkFrom = document.activeElement;
     this.setState(n);
-    this.pushToasts([
-      [
-        real ? 'Break time. ' + min + ' minutes, no screens. Go.' : min + ' minutes of screen time. Enjoy it.',
-        real ? '#18E34A' : '#FF4D6D',
-      ],
-    ]);
     this.sfx('cash');
     this.later(() => this.setState({ confetti: [] }), 3000);
+  },
+  closeBreak() {
+    const full = !this.state.brkMin;
+    this.setState({ brk: null, brkMin: false });
+    // Leaving the full screen puts the keyboard back on the button that started the break.
+    if (full) this.focusSoon(() => this._brkFrom);
+  },
+  /** Shrinks the break to the banner. It keeps running and nothing is lost. */
+  minimizeBreak() {
+    this.setState({ brkMin: true });
+    this.focusSoon(() => document.getElementById('brkShow'));
+  },
+  showBreak() {
+    this.setState({ brkMin: false });
+  },
+  focusSoon(find) {
+    this.later(() => {
+      const el = find();
+      if (el && el.isConnected) el.focus({ preventScroll: true });
+    }, 30);
   },
   checkBreak() {
     const b = this.state.brk;
     if (!b || Date.now() < b.until) return;
-    this.setState({ brk: null });
+    this.closeBreak();
     this.pushToasts([[b.kind === 'real' ? 'Break’s over. Welcome back.' : 'Screen time’s up. Phone down, back to it.', '#4FC3FF']]);
     this.breakBell();
   },
   endBreak() {
     const b = this.state.brk;
     if (!b) return;
-    this.setState({ brk: null });
+    this.closeBreak();
     this.pushToasts([[b.kind === 'real' ? 'Back early. Nice.' : 'Back early from your phone. Nice.', '#4FC3FF']]);
     this.sfx('tap');
   },
