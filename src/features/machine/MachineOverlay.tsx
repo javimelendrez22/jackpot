@@ -5,6 +5,7 @@ import { ClassicMachine } from '../../games/classic/ClassicMachine';
 import { Pachislot } from '../../games/pachislot/Pachislot';
 import { PrizeWheel } from '../../games/prizewheel/PrizeWheel';
 import { LootBox } from '../../games/lootbox/LootBox';
+import { CardPack } from '../../games/packs/CardPack';
 import { PullTab } from '../../games/pulltab/PullTab';
 import { Roulette } from '../../games/roulette/Roulette';
 import { ScratchCard } from '../../games/scratch/ScratchCard';
@@ -40,6 +41,7 @@ export function MachineOverlay({ v }: { v: V }) {
               <PrizeWheel v={v} />
               <Roulette v={v} />
               <LootBox v={v} />
+              <CardPack v={v} />
               <VideoSlot v={v} />
               <Pachislot v={v} />
               <ClassicMachine v={v} />
