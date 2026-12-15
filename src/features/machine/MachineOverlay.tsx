@@ -1,0 +1,43 @@
+// Converted from the Design canvas file Main.dc.html. Edit freely: this is now the source.
+import type { V } from '../../app/viewTypes';
+import { MachinePicker } from './MachinePicker';
+import { ClassicMachine } from '../../games/classic/ClassicMachine';
+import { Pachislot } from '../../games/pachislot/Pachislot';
+import { PullTab } from '../../games/pulltab/PullTab';
+import { ScratchCard } from '../../games/scratch/ScratchCard';
+import { VideoSlot } from '../../games/video/VideoSlot';
+
+export function MachineOverlay({ v }: { v: V }) {
+  return (
+    <>
+      {v.showMachine ? (
+        <>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Prize game"
+            style={{
+              position: 'fixed',
+              inset: '0',
+              zIndex: '50',
+              background: v.T.overlay,
+              display: 'flex',
+              padding: '16px 8px',
+              boxSizing: 'border-box',
+              overflowY: 'auto',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', maxWidth: '100%', margin: 'auto' }}>
+              <MachinePicker v={v} />
+              <ScratchCard v={v} />
+              <PullTab v={v} />
+              <VideoSlot v={v} />
+              <Pachislot v={v} />
+              <ClassicMachine v={v} />
+            </div>
+          </div>
+        </>
+      ) : null}
+    </>
+  );
+}

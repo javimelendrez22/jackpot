@@ -1,0 +1,103 @@
+import { createRef } from 'react';
+import { render, screen, act } from '@testing-library/react';
+import { App } from '../src/app/App';
+import { makeTier } from '../src/core/odds';
+import { GAMES } from '../src/games/registry';
+import { KEY } from '../src/core/constants';
+
+const memory = (init: Record<string, string> = {}) => {
+  const m = { ...init };
+  return { getItem: (k: string) => (k in m ? m[k] : null), setItem: (k: string, v: string) => void (m[k] = v), m };
+};
+
+function mount(save?: object) {
+  const mem = memory(save ? { [KEY]: JSON.stringify(save) } : {});
+  const ref = createRef<App>();
+  const utils = render(<App ref={ref} sound={false} storage={mem} />);
+  return { ...utils, app: ref.current as any, mem };
+}
+
+const quiet = {
+  achieved: Object.fromEntries(
+    ['first', 'goal', 'combo', 'streak3', 'streak7', 'bounty', 'happy', 'diamond', 'set', 'jackpot', 'level5', 'k1'].map((k) => [k, true]),
+  ),
+};
+const base = { tasks: [{ id: 't1', text: 'Write tests', size: 'M', done: false, hot: false, createdAt: 1 }], rewards: [], ...quiet };
+
+describe('the app', () => {
+  it('renders the wordmark, the stats and the starter tasks', () => {
+    mount();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Jackpot');
+    expect(screen.getByRole('button', { name: /Complete Reply to the email/ })).toBeTruthy();
+  });
+
+  it('loads a saved game', () => {
+    mount({ ...base, coins: 777 });
+    expect(screen.getAllByText('$777').length).toBeGreaterThan(0);
+  });
+
+  it('finishing a task opens the machine picker with all five games', () => {
+    const { app } = mount(base);
+    act(() => app.complete('t1'));
+    expect(app.state.roll.phase).toBe('choose');
+    for (const g of Object.values(GAMES))
+      expect(
+        screen.getByRole('button', {
+          name: new RegExp(
+            'Play ' + (g.id === 'pulltab' ? 'pull' : g.id === 'pachislot' ? 'pachislot' : g.id === 'scratch' ? 'scratcher' : g.id),
+          ),
+        }),
+      ).toBeTruthy();
+  });
+
+  it('a losing spin still pays the task XP, never cash', () => {
+    const { app } = mount(base);
+    act(() => app.complete('t1'));
+    const R = app.state.roll;
+    const G = GAMES.video.build('NO WIN', false);
+    act(() => app.finishRoll(R, makeTier('NO WIN'), G));
+    expect(app.state.coins).toBe(0);
+    expect(app.state.xp).toBe(25);
+    expect(app.state.totalDone).toBe(1);
+    expect(app.state.streak).toBe(1);
+  });
+
+  it.each([
+    ['WIN', 1],
+    ['DOUBLE', 2],
+    ['MEGA WIN', 5],
+    ['JACKPOT', 10],
+  ] as const)('a %s pays base × %i ÷ 2 in cash', (k, m) => {
+    const { app } = mount({ ...base, jackpot: 0, chestPts: 0 });
+    act(() => app.complete('t1'));
+    const R = app.state.roll;
+    act(() => app.finishRoll(R, makeTier(k), GAMES.classic.build(k, false)));
+    expect(app.state.coins).toBe(Math.round((25 * m) / 2));
+    expect(app.state.ledger[0]).toMatchObject({ src: 'spin', tier: k, cash: Math.round((25 * m) / 2) });
+  });
+
+  it('Free Play costs one chip and changes nothing real', () => {
+    const { app } = mount({ ...base, chips: 2, coins: 100, xp: 10 });
+    act(() => app.startFree());
+    act(() => app.pickMachine('classic'));
+    expect(app.state.chips).toBe(1);
+    const R = app.state.roll;
+    act(() => app.finishRoll(R, makeTier('JACKPOT'), GAMES.classic.build('JACKPOT', false)));
+    expect(app.state.coins).toBe(100);
+    expect(app.state.xp).toBe(10);
+    expect(app.state.result.free).toBe(true);
+  });
+
+  it('imports a backup from the Vault', () => {
+    const { app, mem } = mount(base);
+    const backup = JSON.stringify({ app: 'jackpot', format: 1, data: { ...base, coins: 4321, level: 7, chips: 9 } });
+    act(() => app.setState({ importTxt: backup }));
+    act(() => app.checkImport());
+    expect(app.state.importPending).toBeTruthy();
+    expect(app.state.coins).toBe(0);
+    act(() => app.doImport());
+    expect(app.state.coins).toBe(4321);
+    expect(app.state.level).toBe(7);
+    expect(JSON.parse(mem.m[KEY]).chips).toBe(9);
+  });
+});

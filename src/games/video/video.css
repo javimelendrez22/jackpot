@@ -1,0 +1,4 @@
+/* video only */
+@keyframes spinrays{to{transform:rotate(360deg)}}@keyframes ticker{to{transform:translateX(-50%)}}@keyframes linepulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.vrays{animation:spinrays 40s linear infinite}.vticker{animation:ticker 26s linear infinite}.vline{animation:linepulse .7s ease-in-out infinite}
+@media (max-width:520px){.vgrille,.vdash{display:none}}
