@@ -1,0 +1,7 @@
+/* Wheel Spin only (the daily wheel has no classes of its own) */
+.pw-wheel{will-change:transform}
+.pw-flap{transform-origin:50% 20%}
+.pw-bulb{animation:chase .9s steps(1) infinite}.pw-b{animation-delay:.45s}
+.fast .pw-bulb{animation-duration:.24s}.fast .pw-b{animation-delay:.12s}
+.pw-mark{animation:pwmark .7s ease-in-out infinite}
+@keyframes pwmark{50%{opacity:.35}}

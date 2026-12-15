@@ -48,7 +48,7 @@ export const machineMethods = {
       fp.psLamp = false;
       fp.psReach = false;
     }
-    // Ticket games (scratch card, pull tab) are rolled up front: the player then reveals the result.
+    // Ticket games (scratch card, pull tab, wheel spin) are rolled up front: the player then reveals the result.
     const game = GAMES[mode];
     if (game && game.kind === 'ticket') {
       const tier = rollTier();
@@ -78,7 +78,7 @@ export const machineMethods = {
   },
   pull() {
     const R = this.state.roll;
-    if (!R || R.phase !== 'ready' || R.mode === 'scratch' || R.mode === 'pulltab') return;
+    if (!R || R.phase !== 'ready' || GAMES[R.mode]?.kind === 'ticket') return;
     this.sfx('pull');
     try {
       if (navigator.vibrate) navigator.vibrate(20);
