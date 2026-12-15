@@ -8,6 +8,8 @@ import { CardBack, CardFace, Pack } from './PackArt';
 const mono = "'JetBrains Mono', monospace";
 const bungee = 'Bungee, sans-serif';
 const CARD_W = 186;
+/** The name and the tray wait for the card to turn over, so they don't give it away. */
+const turnDelay = (c: any) => (c.level >= 3 ? '0.75s' : '0.35s');
 
 /** What bursts out behind the current card. A rarer card gets more of it. */
 function Burst({ v }: { v: V }) {
@@ -126,6 +128,7 @@ function Tray({ v }: { v: V }) {
             <div
               className="pkslot"
               style={{
+                animationDelay: turnDelay(c),
                 borderRadius: '5px',
                 boxShadow: c.win ? `0 0 0 3px ${T.trim}, 0 0 18px ${T.accGlow2}` : c.near ? `0 0 0 3px ${T.hot}` : 'none',
               }}
@@ -144,7 +147,18 @@ function Tray({ v }: { v: V }) {
               }}
             />
           )}
-          <span style={{ fontSize: '11px', lineHeight: '1.1', fontWeight: '700', color: c.up ? c.color : T.muted, whiteSpace: 'nowrap' }}>
+          <span
+            key={c.up ? 'up' : 'down'}
+            className={c.up ? 'pkname' : ''}
+            style={{
+              animationDelay: c.up ? turnDelay(c) : undefined,
+              fontSize: '11px',
+              lineHeight: '1.1',
+              fontWeight: '700',
+              color: c.up ? c.color : T.muted,
+              whiteSpace: 'nowrap',
+            }}
+          >
             {c.up ? c.label : i + 1}
           </span>
         </div>
@@ -205,7 +219,14 @@ function Result({ v }: { v: V }) {
         <div style={{ fontFamily: mono, fontSize: '24px', fontWeight: '800' }}>
           <span style={{ color: T.xp }}>{v.resXp}</span> <span style={{ color: T.cash }}>{v.resCash}</span>
         </div>
-        {v.resHasGem ? <div style={{ fontSize: '15px', fontWeight: '700', color: v.resGemColor }}>+1 {v.resGemName}</div> : null}
+        {v.resHasGem ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '15px', fontWeight: '700', color: T.text }}>
+            <span
+              style={{ width: '13px', height: '13px', borderRadius: '99px', background: v.resGemColor, border: `1.5px solid ${T.text}` }}
+            />
+            +1 {v.resGemName}
+          </div>
+        ) : null}
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px' }}>
           {v.resBadges.map((k: any, i: number) => (
             <span
@@ -301,7 +322,13 @@ export function CardPack({ v }: { v: V }) {
           aria-live="polite"
           style={{ minHeight: '20px', textAlign: 'center', fontFamily: bungee, fontSize: '15px', lineHeight: '20px', color: T.text }}
         >
-          {v.pkHint}
+          <span
+            key={v.pkHint}
+            className={v.pkCur && !v.pkCharge ? 'pkname' : ''}
+            style={{ animationDelay: v.pkCur && !v.pkCharge ? turnDelay(v.pkCur) : undefined }}
+          >
+            {v.pkHint}
+          </span>
         </div>
       ) : null}
       <Tray v={v} />

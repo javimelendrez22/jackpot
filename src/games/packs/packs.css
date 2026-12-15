@@ -219,7 +219,15 @@
   }
 }
 .pkslot {
-  animation: pkslot 0.3s ease-out;
+  animation: pkslot 0.3s ease-out backwards;
+}
+@keyframes pkname {
+  from {
+    opacity: 0;
+  }
+}
+.pkname {
+  animation: pkname 0.2s ease-out backwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .pkrip.pktop,
@@ -231,7 +239,8 @@
   .pkrays,
   .pkring,
   .pkholo,
-  .pkslot {
+  .pkslot,
+  .pkname {
     animation: none;
   }
   .pksheen,
