@@ -78,7 +78,7 @@ function Reveal({ v }: { v: V }) {
               </svg>
             ))
         : null}
-      <div className="bb-stand" style={{ background: T.deck, borderColor: v.bbRarityCol }} />
+      <div className="bb-stand" style={{ background: T.topper, borderColor: v.bbRarityCol }} />
       <div className={'bb-bear bb-bear-' + v.bbRank} role="img" aria-label={`${v.bbBear.name}. ${v.bbRarity}.`}>
         <BearArt bear={v.bbBear} width={158} coal={v.bbCoal} />
       </div>
