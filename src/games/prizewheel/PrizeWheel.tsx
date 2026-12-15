@@ -87,8 +87,7 @@ export function PrizeWheel({ v }: { v: V }) {
           </div>
           <div aria-hidden="true" style={{ position: 'absolute', left: '50%', top: '-1.5%', width: '9%', marginLeft: '-4.5%' }}>
             <svg id="pwFlap" className="pw-flap" viewBox="0 0 36 54" style={{ display: 'block', width: '100%', overflow: 'visible' }}>
-              <path d="M18 53L4 18A15 15 0 1 1 32 18Z" fill={v.T.hot} stroke={v.T.text} strokeWidth="3" strokeLinejoin="round" />
-              <circle cx="18" cy="14" r="5" fill={v.T.text} />
+              <path d="M18 53L3 10Q2 2 10 2H26Q34 2 33 10Z" fill={v.T.hot} stroke={v.T.text} strokeWidth="3" strokeLinejoin="round" />
             </svg>
           </div>
           <button

@@ -16,7 +16,7 @@ export function MachinePicker({ v }: { v: V }) {
           <div
             className="pop"
             style={{
-              width: '1180px',
+              width: '860px',
               maxWidth: 'calc(100vw - 24px)',
               background: v.T.panel,
               border: `1px solid ${v.T.line}`,
@@ -56,7 +56,9 @@ export function MachinePicker({ v }: { v: V }) {
             <h2 style={{ margin: '0', textAlign: 'center', fontFamily: 'Bungee, sans-serif', fontSize: '24px', color: v.T.text }}>
               Choose your game
             </h2>
-            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px' }}>
+            <div
+              style={{ alignSelf: 'center', maxWidth: '790px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px' }}
+            >
               <ClassicPickerCard v={v} />
               <VideoPickerCard v={v} />
               <PachislotPickerCard v={v} />

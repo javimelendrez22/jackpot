@@ -48,6 +48,26 @@ describe('the app', () => {
       ).toBeTruthy();
   });
 
+  it.each(Object.keys(GAMES))('picking %s shows that machine and no other', (id) => {
+    const { app } = mount(base);
+    act(() => app.complete('t1'));
+    act(() => app.pickMachine(id));
+    const v = app.renderVals();
+    const flags = {
+      classic: 'isClassic',
+      video: 'isVideo',
+      pachislot: 'isSlot',
+      scratch: 'isScratch',
+      pulltab: 'isPull',
+      prizewheel: 'isPrizeWheel',
+    };
+    expect(
+      Object.entries(flags)
+        .filter(([, f]) => v[f])
+        .map(([g]) => g),
+    ).toEqual([id]);
+  });
+
   it('a losing spin still pays the task XP, never cash', () => {
     const { app } = mount(base);
     act(() => app.complete('t1'));

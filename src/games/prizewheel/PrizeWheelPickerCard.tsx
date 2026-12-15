@@ -8,7 +8,6 @@ export function PrizeWheelPickerCard({ v }: { v: V }) {
       style={{
         flex: '1 1 172px',
         maxWidth: '250px',
-        boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
