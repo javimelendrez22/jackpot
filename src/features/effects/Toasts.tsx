@@ -5,6 +5,7 @@ import type { V } from '../../app/viewTypes';
 export function Toasts({ v }: { v: V }) {
   return (
     <div
+      className={v.showMachine ? 'm-toasts m-toasts-top' : 'm-toasts'}
       role="status"
       aria-live="polite"
       style={{

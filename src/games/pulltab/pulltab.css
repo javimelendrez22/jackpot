@@ -1,3 +1,4 @@
 /* pulltab only */
 .pttix{-webkit-mask:radial-gradient(circle 9px at 50% 17px,transparent 96%,#000);mask:radial-gradient(circle 9px at 50% 17px,transparent 96%,#000)}
 .pttix.mini{-webkit-mask:radial-gradient(circle 5px at 50% 9px,transparent 96%,#000);mask:radial-gradient(circle 5px at 50% 9px,transparent 96%,#000)}
+@media (max-width:640px){.pttix:not(.mini){padding:32px 14px 18px!important;gap:10px!important}}

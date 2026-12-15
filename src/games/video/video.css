@@ -2,3 +2,14 @@
 @keyframes spinrays{to{transform:rotate(360deg)}}@keyframes ticker{to{transform:translateX(-50%)}}@keyframes linepulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 .vrays{animation:spinrays 40s linear infinite}.vticker{animation:ticker 26s linear infinite}.vline{animation:linepulse .7s ease-in-out infinite}
 @media (max-width:520px){.vgrille,.vdash{display:none}}
+@media (max-width:640px){
+  .video-cab{overflow:clip!important} /* clip, not hidden, so the Spin deck can stick */
+  .video-top{padding-top:10px!important;padding-bottom:10px!important;gap:5px!important}
+  .video-panel{min-height:96px!important;padding:10px!important}
+  .video-cab [aria-live] .pop{scroll-margin-bottom:112px!important}
+  .video-deck{gap:10px!important;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px)!important;min-height:84px!important}
+  .video-deck.m-dock::before{content:none}
+  .video-deck button{margin-left:0!important}
+  .video-deck button:not([style*="50%"]){min-height:56px!important;padding:0 20px!important}
+  .video-deck button[style*="50%"]{width:80px!important;height:80px!important}
+}

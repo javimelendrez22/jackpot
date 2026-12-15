@@ -3,8 +3,11 @@ import type { V } from '../../app/viewTypes';
 
 export function Header({ v }: { v: V }) {
   return (
-    <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+    <header
+      className="m-head"
+      style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}
+    >
+      <div className="m-brand" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
         <h1
           style={{
             position: 'relative',
@@ -37,8 +40,9 @@ export function Header({ v }: { v: V }) {
         </h1>
         <p style={{ margin: '0', fontSize: '13px', color: v.T.muted }}>{v.tagline}</p>
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+      <div className="m-stats" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
         <button
+          className="m-xmas"
           onClick={v.toggleTheme}
           aria-pressed={v.xmasPressed}
           style={{
@@ -92,6 +96,7 @@ export function Header({ v }: { v: V }) {
           </span>
         </button>
         <div
+          className="m-stat m-meter"
           style={{ background: v.T.panel, border: `1px solid ${v.T.line}`, borderRadius: '12px', padding: '10px 14px', minWidth: '160px' }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px', fontSize: '13px', color: v.T.muted }}>
@@ -105,6 +110,7 @@ export function Header({ v }: { v: V }) {
           </div>
         </div>
         <div
+          className="m-stat m-meter"
           style={{ background: v.T.panel, border: `1px solid ${v.T.line}`, borderRadius: '12px', padding: '10px 14px', minWidth: '170px' }}
         >
           <div
@@ -139,6 +145,7 @@ export function Header({ v }: { v: V }) {
           </div>
         </div>
         <div
+          className="m-stat m-count"
           style={{
             background: v.T.panel,
             border: `1px solid ${v.T.line}`,
@@ -160,6 +167,7 @@ export function Header({ v }: { v: V }) {
           </div>
         </div>
         <div
+          className="m-stat m-count"
           style={{
             background: v.T.panel,
             border: `1px solid ${v.T.line}`,
@@ -191,6 +199,7 @@ export function Header({ v }: { v: V }) {
           </div>
         </div>
         <div
+          className="m-stat m-today"
           style={{ background: v.T.panel, border: `1px solid ${v.T.line}`, borderRadius: '12px', padding: '10px 14px', minWidth: '140px' }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: v.T.muted }}>

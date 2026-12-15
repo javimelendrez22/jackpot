@@ -5,6 +5,7 @@ import { WheelFace } from './WheelFace';
 export function PrizeWheelPickerCard({ v }: { v: V }) {
   return (
     <div
+      className="m-pick"
       style={{
         flex: '1 1 172px',
         maxWidth: '250px',
@@ -18,7 +19,7 @@ export function PrizeWheelPickerCard({ v }: { v: V }) {
         border: `2px solid ${v.T.line}`,
       }}
     >
-      <div style={{ height: '160px', display: 'flex', alignItems: 'center' }}>
+      <div className="m-pick-art" style={{ height: '160px', display: 'flex', alignItems: 'center' }}>
         <div
           aria-hidden="true"
           style={{ position: 'relative', width: '148px', height: '148px', filter: `drop-shadow(0 0 14px ${v.T.accGlow2})` }}
@@ -75,7 +76,7 @@ export function PrizeWheelPickerCard({ v }: { v: V }) {
           whiteSpace: 'nowrap',
         }}
       >
-        Play wheel
+        Play <span className="m-pick-name">wheel</span>
       </button>
     </div>
   );

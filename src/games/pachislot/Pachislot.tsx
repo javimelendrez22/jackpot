@@ -128,7 +128,7 @@ export function Pachislot({ v }: { v: V }) {
                 激熱
               </div>
               <div
-                className={`lcd-stripe ${v.psLcdCls}`}
+                className={`pslcd lcd-stripe ${v.psLcdCls}`}
                 style={{
                   position: 'relative',
                   flex: '1',
@@ -202,7 +202,7 @@ export function Pachislot({ v }: { v: V }) {
               </div>
             </div>
             <div
-              className={v.psLampCls}
+              className={v.rollDone ? `m-hide ${v.psLampCls}` : v.psLampCls}
               style={{
                 alignSelf: 'center',
                 display: 'flex',
@@ -775,6 +775,7 @@ export function Pachislot({ v }: { v: V }) {
               ) : null}
             </div>
             <div
+              className={v.rollDone ? 'm-hide' : 'm-dock pscontrols'}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -878,7 +879,7 @@ export function Pachislot({ v }: { v: V }) {
               </div>
             </div>
             {v.rollDone ? (
-              <>
+              <div className="m-dock psdock" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
                 <button
                   onClick={v.collect}
                   aria-label={v.collectLabel}
@@ -900,26 +901,27 @@ export function Pachislot({ v }: { v: V }) {
                   </span>{' '}
                   {v.psCollectAmt}
                 </button>
-              </>
+                <button
+                  onClick={v.freeAgain}
+                  style={{
+                    display: v.fpAgainDisp,
+                    alignSelf: 'center',
+                    minHeight: '48px',
+                    padding: '0 20px',
+                    borderRadius: '99px',
+                    border: `2px solid ${v.chipCol}`,
+                    background: 'rgba(0,0,0,.35)',
+                    color: v.chipCol,
+                    fontFamily: 'Bungee, sans-serif',
+                    fontSize: '14px',
+                  }}
+                >
+                  {v.fpAgainLabel}
+                </button>
+              </div>
             ) : null}
-            <button
-              onClick={v.freeAgain}
-              style={{
-                display: v.fpAgainDisp,
-                alignSelf: 'center',
-                minHeight: '48px',
-                padding: '0 20px',
-                borderRadius: '99px',
-                border: `2px solid ${v.chipCol}`,
-                background: 'rgba(0,0,0,.35)',
-                color: v.chipCol,
-                fontFamily: 'Bungee, sans-serif',
-                fontSize: '14px',
-              }}
-            >
-              {v.fpAgainLabel}
-            </button>
             <div
+              className="m-hide"
               aria-hidden="true"
               style={{
                 position: 'relative',

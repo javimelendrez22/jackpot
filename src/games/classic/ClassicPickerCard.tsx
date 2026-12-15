@@ -5,6 +5,7 @@ import type { V } from '../../app/viewTypes';
 export function ClassicPickerCard({ v }: { v: V }) {
   return (
     <div
+      className="m-pick"
       style={{
         flex: '1 1 172px',
         maxWidth: '250px',
@@ -18,7 +19,7 @@ export function ClassicPickerCard({ v }: { v: V }) {
         border: `2px solid ${v.T.line}`,
       }}
     >
-      <div style={{ height: '160px', display: 'flex', alignItems: 'center' }}>
+      <div className="m-pick-art" style={{ height: '160px', display: 'flex', alignItems: 'center' }}>
         <div aria-hidden="true" style={{ width: '132px', display: 'flex', alignItems: 'center', gap: '4px' }}>
           <div style={{ flex: '1', display: 'flex', flexDirection: 'column' }}>
             <div
@@ -124,7 +125,7 @@ export function ClassicPickerCard({ v }: { v: V }) {
           whiteSpace: 'nowrap',
         }}
       >
-        Play classic
+        Play <span className="m-pick-name">classic</span>
       </button>
     </div>
   );

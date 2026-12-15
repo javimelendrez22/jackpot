@@ -9,7 +9,7 @@ export function VideoSlot({ v }: { v: V }) {
       {v.isVideo ? (
         <>
           <div
-            className={v.machineCls}
+            className={`video-cab ${v.machineCls}`}
             style={{
               width: '700px',
               maxWidth: 'calc(100vw - 24px)',
@@ -22,6 +22,7 @@ export function VideoSlot({ v }: { v: V }) {
             }}
           >
             <div
+              className="video-top"
               style={{
                 background: v.T.topper,
                 borderBottom: `3px solid ${v.T.trim}`,
@@ -1181,6 +1182,7 @@ export function VideoSlot({ v }: { v: V }) {
                 </div>
               </div>
               <div
+                className="m-hide"
                 aria-hidden="true"
                 style={{
                   position: 'relative',
@@ -1307,6 +1309,7 @@ export function VideoSlot({ v }: { v: V }) {
                 </div>
               </div>
               <div
+                className="video-panel"
                 aria-live="polite"
                 style={{
                   minHeight: '120px',
@@ -1449,6 +1452,7 @@ export function VideoSlot({ v }: { v: V }) {
               </div>
             </div>
             <div
+              className="m-dock video-deck"
               style={{
                 marginTop: '14px',
                 background: v.T.deck,
@@ -1573,6 +1577,7 @@ export function VideoSlot({ v }: { v: V }) {
               />
             </div>
             <div
+              className="m-hide"
               aria-hidden="true"
               style={{
                 position: 'relative',

@@ -3,7 +3,7 @@ import type { V } from '../../app/viewTypes';
 
 export function NavTabs({ v }: { v: V }) {
   return (
-    <nav aria-label="Pages" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+    <nav className="m-tabs" aria-label="Pages" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
       <button
         onClick={v.goTasks}
         aria-current={v.tasksCur}

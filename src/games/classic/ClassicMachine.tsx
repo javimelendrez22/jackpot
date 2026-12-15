@@ -61,7 +61,7 @@ export function ClassicMachine({ v }: { v: V }) {
               />
             </div>
             <div
-              className={v.bulbWrap}
+              className={`classic-arch ${v.bulbWrap}`}
               style={{
                 position: 'relative',
                 width: '100%',
@@ -308,6 +308,7 @@ export function ClassicMachine({ v }: { v: V }) {
                 }}
               />
               <div
+                className={v.rollDone ? 'm-hide' : ''}
                 style={{
                   position: 'relative',
                   marginTop: '6px',
@@ -318,6 +319,7 @@ export function ClassicMachine({ v }: { v: V }) {
                 }}
               >
                 <div
+                  className="classic-pay"
                   style={{
                     position: 'relative',
                     borderRadius: '8px',
@@ -969,7 +971,7 @@ export function ClassicMachine({ v }: { v: V }) {
                   />
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: '8px' }}>
+              <div className="classic-leds" style={{ display: 'flex', gap: '8px' }}>
                 <div
                   style={{
                     flex: '1 1 0',
@@ -1189,7 +1191,10 @@ export function ClassicMachine({ v }: { v: V }) {
                   </>
                 ) : null}
               </div>
-              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '52px' }}>
+              <div
+                className="m-dock classic-dock"
+                style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '52px' }}
+              >
                 {v.rollReady ? (
                   <>
                     <div
@@ -1382,6 +1387,7 @@ export function ClassicMachine({ v }: { v: V }) {
               />
             </div>
             <div
+              className="m-hide"
               style={{
                 background: 'linear-gradient(180deg, #16161C 0%, #0B0B0E 100%)',
                 border: '4px solid #B8C2CC',
@@ -1543,7 +1549,7 @@ export function ClassicMachine({ v }: { v: V }) {
                 </div>
               </div>
             </div>
-            <div aria-hidden="true" style={{ display: 'flex', justifyContent: 'space-between', padding: '0 26px' }}>
+            <div className="m-hide" aria-hidden="true" style={{ display: 'flex', justifyContent: 'space-between', padding: '0 26px' }}>
               <span
                 style={{
                   width: '52px',

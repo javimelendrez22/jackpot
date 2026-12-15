@@ -4,7 +4,7 @@ import type { V } from '../../app/viewTypes';
 
 export function TasksPage({ v }: { v: V }) {
   return (
-    <div style={{ display: v.tasksDisp, flexWrap: 'wrap', gap: '20px', alignItems: 'flex-start' }}>
+    <div className="m-cols" style={{ display: v.tasksDisp, flexWrap: 'wrap', gap: '20px', alignItems: 'flex-start' }}>
       <section style={{ flex: '999 1 560px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <div
           style={{
@@ -20,7 +20,7 @@ export function TasksPage({ v }: { v: V }) {
           <label htmlFor="newTask" style={{ fontFamily: 'Bungee, sans-serif', fontSize: '16px' }}>
             Add a task
           </label>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+          <div className="m-addrow" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
             <input
               id="newTask"
               value={v.draft}
@@ -56,7 +56,7 @@ export function TasksPage({ v }: { v: V }) {
               Add
             </button>
           </div>
-          <div role="group" aria-label="Task size" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <div className="m-sizes" role="group" aria-label="Task size" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {(v.sizes || []).map((z: any, $index: number) => (
               <Fragment key={$index}>
                 <button
@@ -111,7 +111,7 @@ export function TasksPage({ v }: { v: V }) {
         {(v.open || []).map((t: any, $index: number) => (
           <Fragment key={$index}>
             <div
-              className={t.cls}
+              className={`m-task ${t.cls}`}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -152,7 +152,7 @@ export function TasksPage({ v }: { v: V }) {
                   <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
               </button>
-              <div style={{ flex: '1', minWidth: '0' }}>
+              <div className="m-task-text" style={{ flex: '1', minWidth: '0' }}>
                 <div style={{ fontSize: '15px', fontWeight: '500', overflowWrap: 'anywhere' }}>{t.text}</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginTop: '3px' }}>
                   <span style={{ fontSize: '12px', color: v.T.muted }}>{t.sizeLabel}</span>
@@ -277,7 +277,7 @@ export function TasksPage({ v }: { v: V }) {
             <h2 style={{ margin: '0', fontFamily: 'Bungee, sans-serif', fontSize: '18px', color: v.T.cyan }}>{v.gemTitle}</h2>
             <span style={{ fontSize: '13px', color: v.T.muted }}>{v.gemDesc}</span>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: '10px' }}>
+          <div className="m-gems" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: '10px' }}>
             {(v.gems || []).map((g: any, $index: number) => (
               <Fragment key={$index}>
                 <div
@@ -361,7 +361,7 @@ export function TasksPage({ v }: { v: V }) {
             <h2 style={{ margin: '0', fontFamily: 'Bungee, sans-serif', fontSize: '18px', color: v.T.purple }}>Achievements</h2>
             <span style={{ fontSize: '13px', color: v.T.muted }}>{v.achText} · each pays $50</span>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+          <div className="m-achs" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
             {(v.achs || []).map((a: any, $index: number) => (
               <Fragment key={$index}>
                 <div

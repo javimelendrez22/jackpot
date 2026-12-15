@@ -4,8 +4,9 @@ import type { V } from '../../app/viewTypes';
 
 export function RewardsPage({ v }: { v: V }) {
   return (
-    <div style={{ display: v.rewDisp, flexDirection: 'column', gap: '20px' }}>
+    <div className="m-cols" style={{ display: v.rewDisp, flexDirection: 'column', gap: '20px' }}>
       <section
+        className="m-hero"
         aria-labelledby="rewTitle"
         style={{
           position: 'relative',
@@ -43,6 +44,7 @@ export function RewardsPage({ v }: { v: V }) {
           </p>
         </div>
         <div
+          className="m-trio"
           style={{
             position: 'relative',
             flex: '1 1 340px',
@@ -71,6 +73,7 @@ export function RewardsPage({ v }: { v: V }) {
         </div>
       </section>
       <section
+        className="m-hero m-chips"
         aria-labelledby="chipTitle"
         style={{
           position: 'relative',
@@ -141,6 +144,7 @@ export function RewardsPage({ v }: { v: V }) {
           </div>
         </div>
         <div
+          className="m-trio"
           style={{
             position: 'relative',
             flex: '1 1 320px',
@@ -280,7 +284,7 @@ export function RewardsPage({ v }: { v: V }) {
                   >
                     <div style={{ flex: '1', minWidth: '0' }}>
                       <div style={{ fontFamily: 'Bungee, sans-serif', fontSize: '18px' }}>{r.len}</div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
+                      <div className="m-rate" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
                         <div
                           aria-hidden="true"
                           style={{ width: '56px', height: '6px', borderRadius: '99px', background: v.T.line, overflow: 'hidden' }}
@@ -365,6 +369,7 @@ export function RewardsPage({ v }: { v: V }) {
                 Redeem
               </button>
               <button
+                className="m-remove"
                 onClick={w.remove}
                 aria-label={`Remove ${w.name}`}
                 style={{
@@ -393,7 +398,10 @@ export function RewardsPage({ v }: { v: V }) {
             </div>
           </Fragment>
         ))}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', borderTop: `1px solid ${v.T.line}`, paddingTop: '12px' }}>
+        <div
+          className="m-rform"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', borderTop: `1px solid ${v.T.line}`, paddingTop: '12px' }}
+        >
           <label htmlFor="rName" style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
             Reward name
           </label>

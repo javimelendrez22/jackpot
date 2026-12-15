@@ -58,3 +58,13 @@ Two kinds of game:
    - `core/constants.ts`: add it to `MODE_NAME`.
 4. Make sure Free Play works: it uses the same flow, and `finishFree()` handles the payout.
 5. Run `npm run check`, then play it in the browser, in both looks.
+
+## Phones
+
+Under 640 px wide, `styles/global.css` applies a set of `m-*` classes. A game uses these:
+
+- `m-dock` on the row that holds the main button (Spin, Collect, Again). It stays pinned to the bottom of the screen while the machine scrolls. No parent between it and the dialog may have `overflow: hidden`; use `overflow: clip`.
+- `m-hide` on decoration that can go on a phone, such as a coin tray.
+- `m-pick`, `m-pick-art` and `m-pick-name` in the picker card, which becomes a one-line row.
+
+Anything else a game needs on a phone goes in a media query in its own CSS file.

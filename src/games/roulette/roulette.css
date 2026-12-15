@@ -55,3 +55,12 @@
   .roulette-go .roulette-rotor,.roulette-go .roulette-orbit,.roulette-go .roulette-drop{animation:none}
   .roulette-go .roulette-ball{opacity:0}
 }
+@media (max-width:640px){
+  .roulette-wheel{max-width:min(256px,30vh)}
+  .roulette-wheel>div:last-child{font-size:28px!important}
+  .roulette-table{grid-auto-rows:31px}
+  .roulette-cab{gap:10px}
+  .roulette-side{gap:8px}
+}
+@media (max-width:640px){.roulette-side>.m-dock::before{content:none!important}}
+@media (max-width:640px) and (max-height:690px){.roulette-wheel{max-width:26vh}.roulette-wheel>div:last-child{font-size:20px!important}.roulette-table{grid-auto-rows:29px}}

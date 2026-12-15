@@ -4,6 +4,7 @@ import type { V } from '../../app/viewTypes';
 export function StreakBanner({ v }: { v: V }) {
   return (
     <div
+      className="m-streak"
       style={{
         fontSize: '14px',
         padding: '10px 14px',

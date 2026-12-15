@@ -5,6 +5,7 @@ import type { V } from '../../app/viewTypes';
 export function PachislotPickerCard({ v }: { v: V }) {
   return (
     <div
+      className="m-pick"
       style={{
         flex: '1 1 172px',
         maxWidth: '250px',
@@ -18,7 +19,7 @@ export function PachislotPickerCard({ v }: { v: V }) {
         border: `2px solid ${v.T.line}`,
       }}
     >
-      <div style={{ height: '160px', display: 'flex', alignItems: 'center' }}>
+      <div className="m-pick-art" style={{ height: '160px', display: 'flex', alignItems: 'center' }}>
         <div
           aria-hidden="true"
           style={{
@@ -145,7 +146,7 @@ export function PachislotPickerCard({ v }: { v: V }) {
           whiteSpace: 'nowrap',
         }}
       >
-        Play pachislot
+        Play <span className="m-pick-name">pachislot</span>
       </button>
     </div>
   );
