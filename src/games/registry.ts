@@ -10,6 +10,7 @@ import { buildPull } from './pulltab/build';
 import { buildPrizeWheel } from './prizewheel/build';
 import { buildRoulette } from './roulette/build';
 import { buildLoot } from './lootbox/build';
+import { buildPack } from './packs/build';
 
 export const GAMES: Record<GameId, GameDef> = {
   classic: { id: 'classic', name: 'Classic', kind: 'reels', gridKey: 'gridC', build: (k) => buildClassic(k) },
@@ -20,6 +21,7 @@ export const GAMES: Record<GameId, GameDef> = {
   prizewheel: { id: 'prizewheel', name: 'Wheel Spin', kind: 'ticket', build: (k, x) => buildPrizeWheel(k, x) },
   roulette: { id: 'roulette', name: 'Roulette', kind: 'ticket', build: (k) => buildRoulette(k) },
   lootbox: { id: 'lootbox', name: 'Loot box', kind: 'ticket', build: (k, x) => buildLoot(k, x) },
+  packs: { id: 'packs', name: 'Card pack', kind: 'ticket', build: (k) => buildPack(k) },
 };
 
 export const GAME_IDS = Object.keys(GAMES) as GameId[];
