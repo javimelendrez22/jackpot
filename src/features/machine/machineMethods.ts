@@ -48,7 +48,7 @@ export const machineMethods = {
       fp.psLamp = false;
       fp.psReach = false;
     }
-    // Ticket games (scratch card, pull tab, wheel spin, roulette) are rolled up front: the player then reveals the result.
+    // Ticket games (scratch card, pull tab, wheel spin, roulette, loot box) are rolled up front: the player then reveals the result.
     const game = GAMES[mode];
     if (game && game.kind === 'ticket') {
       const tier = rollTier();
@@ -70,6 +70,7 @@ export const machineMethods = {
           ptOpen: Array(PT_N).fill(false),
           ptGone: Array(PT_N).fill(false),
           ptPull: null,
+          lbHits: 0,
         },
         fp,
       ),

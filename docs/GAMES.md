@@ -40,7 +40,7 @@ Shared helpers are in `games/shared/`: reel symbols, symbol drawing and reel col
 Two kinds of game:
 
 - **Reel games** (`kind: 'reels'`: classic, video, pachislot) roll when the player pulls. `pull()` in `machineMethods.ts` spins Classic and Video. Pachislot takes over with `playSlot()` and stops on the player's button presses.
-- **Ticket games** (`kind: 'ticket'`: scratch, pulltab, prizewheel, roulette) roll when picked, in `pickMachine()`. The ticket is stored in `roll.ticket`, and the player reveals it. Wheel Spin (`prizewheel`) is one of these: the stop is in the ticket, and `pwSpin()` only turns the wheel to it. It is separate from the daily wheel in `features/wheel`. In Roulette, the pocket the ball stops in is in the ticket too.
+- **Ticket games** (`kind: 'ticket'`: scratch, pulltab, prizewheel, roulette, lootbox) roll when picked, in `pickMachine()`. The ticket is stored in `roll.ticket`, and the player reveals it. Wheel Spin (`prizewheel`) is one of these: the stop is in the ticket, and `pwSpin()` only turns the wheel to it. It is separate from the daily wheel in `features/wheel`. In Roulette, the pocket the ball stops in is in the ticket too.
 
 ## Testing a game
 

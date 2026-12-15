@@ -1,7 +1,7 @@
 // "What the reels show must always match what's paid."
 // For every game and every result, the board a game lays out must read back as exactly that result.
 import type { TierKey } from '../src/core/odds';
-import { ODDS } from '../src/core/odds';
+import { ODDS, makeTier } from '../src/core/odds';
 import { GAMES } from '../src/games/registry';
 import { classicEval, GRIDC0 } from '../src/games/classic/build';
 import { lineWins, GRID0 } from '../src/games/video/build';
@@ -10,6 +10,7 @@ import { scEval, SC_WIN, SC0 } from '../src/games/scratch/build';
 import { ptEval, PT_WIN, PT0 } from '../src/games/pulltab/build';
 import { PW_NEAR, PW_STEP, pwTurn } from '../src/games/prizewheel/build';
 import { ROULETTE0 } from '../src/games/roulette/build';
+import { lbEval, lbGem, LB_LAND, LB_W } from '../src/games/lootbox/build';
 
 const TIERS = ODDS.map(([k]) => k) as TierKey[];
 const RUNS = 300;
@@ -56,6 +57,8 @@ const readPay: Record<string, (g: any) => string> = {
     const t = ptEval(g);
     return t === 'SO CLOSE' || t === 'NO WIN' ? 'NONE' : t;
   },
+  // The card under the marker is the prize.
+  lootbox: (g) => (g[LB_LAND] === 'EMPTY' ? 'NONE' : g[LB_LAND]),
   // What is under the pointer once the wheel has turned as far as the machine turns it.
   prizewheel: (g) => {
     const under = (((-pwTurn(g.at) % 360) + 360) % 360) / (360 / g.segs.length);
@@ -88,6 +91,7 @@ const looksNear: Record<string, (g: any) => boolean> = {
   pachislot: (g) => g.every((col) => col.includes('R7')),
   scratch: (g) => scEval(g) === 'SO CLOSE',
   pulltab: (g) => ptEval(g) === 'SO CLOSE',
+  lootbox: (g) => lbEval(g) === 'SO CLOSE',
   prizewheel: (g) => pwGap(g) <= PW_NEAR,
   roulette: besideBig,
 };
@@ -137,4 +141,27 @@ it('roulette rings the pocket the ball is in, and only a near miss stops beside 
         expect(grid.bets[near[1]]).toBeGreaterThanOrEqual(5);
       }
     }
+});
+
+describe('loot box', () => {
+  const rank = ['EMPTY', 'WIN', 'DOUBLE', 'MEGA WIN', 'JACKPOT'];
+
+  it.each(TIERS)('%s: the marker rests on the prize card, and only a near miss stops beside a bigger one', (tier) => {
+    for (let i = 0; i < RUNS; i++) {
+      const out = GAMES.lootbox.build(tier, false) as any;
+      expect(lbEval(out.grid)).toBe(tier);
+      expect(Math.abs(out.stop)).toBeLessThan(LB_W / 2);
+      if (tier === 'SO CLOSE') continue;
+      const cap = Math.max(1, rank.indexOf(out.grid[LB_LAND]));
+      for (const j of [LB_LAND - 1, LB_LAND + 1]) expect(rank.indexOf(out.grid[j])).toBeLessThanOrEqual(cap);
+    }
+  });
+
+  it.each([0.1, 0.9])('the card that pays shows the gem that was rolled', (r) => {
+    for (const k of TIERS) {
+      const tier = makeTier(k, r);
+      const { grid } = GAMES.lootbox.build(k, false);
+      expect(lbGem(grid[LB_LAND], LB_LAND, tier)).toBe(tier.gem);
+    }
+  });
 });

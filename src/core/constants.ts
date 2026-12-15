@@ -132,6 +132,7 @@ export const MODE_NAME = {
   pulltab: 'Pull tab',
   prizewheel: 'Wheel Spin',
   roulette: 'Roulette',
+  lootbox: 'Loot box',
 };
 export const SAVE = [
   'tasks',

@@ -1,0 +1,61 @@
+/* lootbox only. The slide's length and curve are also in logic.ts (SLIDE_MS, CURVE), which times the ticks. */
+@keyframes lbslide {
+  from {
+    transform: translateX(var(--lb-from));
+  }
+  to {
+    transform: translateX(var(--lb-to));
+  }
+}
+.lbstrip {
+  transform: translateX(var(--lb-to));
+}
+.lbstrip.go {
+  animation: lbslide 5.2s cubic-bezier(0.12, 0.7, 0.16, 1) both;
+}
+@keyframes lbhit {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(0.93) rotate(-3deg);
+  }
+  50% {
+    transform: scale(1.04) rotate(2.5deg);
+  }
+  75% {
+    transform: rotate(-1.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.lbhit {
+  animation: lbhit 0.38s ease-out;
+}
+@keyframes lbidle {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+  91% {
+    transform: rotate(-2deg);
+  }
+  94% {
+    transform: rotate(2deg);
+  }
+  97% {
+    transform: rotate(-1deg);
+  }
+}
+.lbidle {
+  animation: lbidle 2.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lbstrip.go,
+  .lbhit,
+  .lbidle {
+    animation: none;
+  }
+}

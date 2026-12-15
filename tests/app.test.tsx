@@ -54,7 +54,9 @@ describe('the app', () => {
     for (const g of Object.values(GAMES))
       expect(
         screen.getByRole('button', {
-          name: new RegExp('Play ' + ({ pulltab: 'pull', scratch: 'scratcher', prizewheel: 'wheel' }[g.id as string] ?? g.id)),
+          name: new RegExp(
+            'Play ' + ({ pulltab: 'pull', scratch: 'scratcher', prizewheel: 'wheel', lootbox: 'loot box' }[g.id as string] ?? g.id),
+          ),
         }),
       ).toBeTruthy();
   });
@@ -72,6 +74,7 @@ describe('the app', () => {
       pulltab: 'isPull',
       prizewheel: 'isPrizeWheel',
       roulette: 'isRoulette',
+      lootbox: 'isLoot',
     };
     expect(
       Object.entries(flags)
@@ -168,6 +171,40 @@ describe('the app', () => {
       expect(again.state.result.label).toBe(tier.k);
       expect(again.state.coins).toBe(Math.round((25 * grid.bets[grid.pocket]) / 2));
       expect(again.state.totalDone).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('a loot box pays the cash and gem on its card, once, and a skipped box leaves the next one alone', () => {
+    vi.useFakeTimers();
+    try {
+      const { app } = mount({ ...base, chips: 2 });
+      act(() => app.complete('t1'));
+      act(() => app.pickMachine('lootbox'));
+      const R = app.state.roll;
+      const win = { ...GAMES.lootbox.build('DOUBLE', false), tier: makeTier('DOUBLE', 0.1), serial: '1' };
+      act(() => app.setState({ roll: { ...R, ticket: win } }));
+      const hit = () => act(() => screen.getByRole('button', { name: 'Hit the lock' }).click());
+      hit();
+      hit();
+      expect(app.state.roll.phase).toBe('ready');
+      hit();
+      expect(app.state.roll.phase).toBe('spinning');
+      act(() => screen.getByRole('button', { name: 'Skip' }).click());
+      expect(app.state.roll.phase).toBe('done');
+      expect(app.state.ledger.filter((e: any) => e.src === 'spin')).toMatchObject([{ cash: 25, gems: ['emerald'], mode: 'lootbox' }]);
+      expect(app.state.gems.emerald).toBe(1);
+
+      act(() => app.collect());
+      act(() => app.startFree());
+      act(() => app.pickMachine('lootbox'));
+      act(() => app.lbOpen());
+      act(() => vi.advanceTimersByTime(5000));
+      expect(app.state.roll.phase).toBe('spinning');
+      act(() => vi.advanceTimersByTime(1000));
+      expect(app.state.roll.phase).toBe('done');
+      expect(app.state.ledger.filter((e: any) => e.src === 'spin').length).toBe(1);
     } finally {
       vi.useRealTimers();
     }

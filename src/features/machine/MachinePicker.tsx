@@ -2,6 +2,7 @@
 import { Fragment } from 'react';
 import type { V } from '../../app/viewTypes';
 import { ClassicPickerCard } from '../../games/classic/ClassicPickerCard';
+import { LootBoxPickerCard } from '../../games/lootbox/LootBoxPickerCard';
 import { PachislotPickerCard } from '../../games/pachislot/PachislotPickerCard';
 import { PrizeWheelPickerCard } from '../../games/prizewheel/PrizeWheelPickerCard';
 import { PullTabPickerCard } from '../../games/pulltab/PullTabPickerCard';
@@ -68,6 +69,7 @@ export function MachinePicker({ v }: { v: V }) {
               <PullTabPickerCard v={v} />
               <PrizeWheelPickerCard v={v} />
               <RoulettePickerCard v={v} />
+              <LootBoxPickerCard v={v} />
             </div>
             <p style={{ margin: '0', textAlign: 'center', fontSize: '12px', color: v.T.muted }}>Same odds and payouts on every game.</p>
             <div style={{ display: v.fpCancelDisp, justifyContent: 'center' }}>
