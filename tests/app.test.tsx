@@ -36,7 +36,7 @@ describe('the app', () => {
     expect(screen.getAllByText('$777').length).toBeGreaterThan(0);
   });
 
-  it('finishing a task opens the machine picker with all five games', () => {
+  it('finishing a task opens the machine picker with every game', () => {
     const { app } = mount(base);
     act(() => app.complete('t1'));
     expect(app.state.roll.phase).toBe('choose');
@@ -44,7 +44,7 @@ describe('the app', () => {
       expect(
         screen.getByRole('button', {
           name: new RegExp(
-            'Play ' + (g.id === 'pulltab' ? 'pull' : g.id === 'pachislot' ? 'pachislot' : g.id === 'scratch' ? 'scratcher' : g.id),
+            'Play ' + (g.id === 'pulltab' ? 'pull' : g.id === 'pachislot' ? 'pachislot' : g.id === 'scratch' ? 'scratcher' : g.id === 'lootbox' ? 'loot box' : g.id),
           ),
         }),
       ).toBeTruthy();
@@ -86,6 +86,40 @@ describe('the app', () => {
     expect(app.state.coins).toBe(100);
     expect(app.state.xp).toBe(10);
     expect(app.state.result.free).toBe(true);
+  });
+
+  it('a loot box pays the cash and gem on its card, once, and a skipped box leaves the next one alone', () => {
+    vi.useFakeTimers();
+    try {
+      const { app } = mount({ ...base, chips: 2 });
+      act(() => app.complete('t1'));
+      act(() => app.pickMachine('lootbox'));
+      const R = app.state.roll;
+      const win = { ...GAMES.lootbox.build('DOUBLE', false), tier: makeTier('DOUBLE', 0.1), serial: '1' };
+      act(() => app.setState({ roll: { ...R, ticket: win } }));
+      const hit = () => act(() => screen.getByRole('button', { name: 'Hit the lock' }).click());
+      hit();
+      hit();
+      expect(app.state.roll.phase).toBe('ready');
+      hit();
+      expect(app.state.roll.phase).toBe('spinning');
+      act(() => screen.getByRole('button', { name: 'Skip' }).click());
+      expect(app.state.roll.phase).toBe('done');
+      expect(app.state.ledger.filter((e: any) => e.src === 'spin')).toMatchObject([{ cash: 25, gems: ['emerald'], mode: 'lootbox' }]);
+      expect(app.state.gems.emerald).toBe(1);
+
+      act(() => app.collect());
+      act(() => app.startFree());
+      act(() => app.pickMachine('lootbox'));
+      act(() => app.lbOpen());
+      act(() => vi.advanceTimersByTime(5000));
+      expect(app.state.roll.phase).toBe('spinning');
+      act(() => vi.advanceTimersByTime(1000));
+      expect(app.state.roll.phase).toBe('done');
+      expect(app.state.ledger.filter((e: any) => e.src === 'spin').length).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('imports a backup from the Vault', () => {

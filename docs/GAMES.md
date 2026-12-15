@@ -1,6 +1,6 @@
 # The game contract
 
-Every prize game is a folder in `src/games/`. All five follow the same contract. This means an agent can rework one game without touching the others, and the odds and payout rules hold for every game.
+Every prize game is a folder in `src/games/`. All six follow the same contract. This means an agent can rework one game without touching the others, and the odds and payout rules hold for every game.
 
 ## The one rule
 
@@ -40,7 +40,7 @@ Shared helpers are in `games/shared/`: reel symbols, symbol drawing and reel col
 Two kinds of game:
 
 - **Reel games** (`kind: 'reels'`: classic, video, pachislot) roll when the player pulls. `pull()` in `machineMethods.ts` spins Classic and Video. Pachislot takes over with `playSlot()` and stops on the player's button presses.
-- **Ticket games** (`kind: 'ticket'`: scratch, pulltab) roll when picked, in `pickMachine()`. The ticket is stored in `roll.ticket`, and the player reveals it.
+- **Ticket games** (`kind: 'ticket'`: scratch, pulltab, lootbox) roll when picked, in `pickMachine()`. The ticket is stored in `roll.ticket`, and the player reveals it.
 
 ## Testing a game
 

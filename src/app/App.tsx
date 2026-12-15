@@ -19,6 +19,7 @@ import { machineMethods } from '../features/machine/machineMethods';
 import { pachislotMethods } from '../games/pachislot/logic';
 import { scratchMethods, scratchInit } from '../games/scratch/logic';
 import { pulltabMethods } from '../games/pulltab/logic';
+import { lootboxMethods } from '../games/lootbox/logic';
 
 export interface AppProps {
   /** Tasks per day that unlock the daily wheel. */
@@ -80,6 +81,7 @@ export function initialState(t0: number = Date.now()) {
     ptOpen: [false, false, false, false, false],
     ptGone: [false, false, false, false, false],
     ptPull: null,
+    lbHits: 0,
     psStrips: [],
     psStopped: [true, true, true],
     psReach: false,
@@ -192,6 +194,7 @@ Object.assign(
   pachislotMethods,
   scratchMethods,
   pulltabMethods,
+  lootboxMethods,
 );
 
 // Re-exported for tests and tools.

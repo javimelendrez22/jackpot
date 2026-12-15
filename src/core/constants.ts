@@ -124,7 +124,14 @@ export const CHIP_PACKS = [
   [5, 120],
   [10, 225],
 ];
-export const MODE_NAME = { classic: 'Classic', video: 'Video slot', pachislot: 'Pachislot', scratch: 'Scratch card', pulltab: 'Pull tab' };
+export const MODE_NAME = {
+  classic: 'Classic',
+  video: 'Video slot',
+  pachislot: 'Pachislot',
+  scratch: 'Scratch card',
+  pulltab: 'Pull tab',
+  lootbox: 'Loot box',
+};
 export const SAVE = [
   'tasks',
   'rewards',
